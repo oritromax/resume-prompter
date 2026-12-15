@@ -6,17 +6,21 @@
   "description": "Resume Prompt Builder by Oritro's Mentorship: build a precise AI prompt for your engineering resume.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run typecheck && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "lucide-static": "^1.92.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
