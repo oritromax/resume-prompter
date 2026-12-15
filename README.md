@@ -8,8 +8,7 @@ market, stack, how they work with people, which resume patterns fit, and optiona
 and get one precise prompt to paste into any AI. The prompt makes the AI interview them for missing
 detail, write only from their facts, and check every bullet against a quality bar.
 
-Everything runs in the browser. Nothing is saved or sent: no storage, no analytics, and the production
-Content-Security-Policy blocks all network requests (`connect-src 'none'`).
+Everything runs in the browser, and answers are never saved or sent. See [Privacy and analytics](#privacy-and-analytics).
 
 ## Develop
 
@@ -44,6 +43,16 @@ The prompt is assembled from named sections (`src/logic/prompt.ts`). People can 
 or as two: part 1 ends by telling the AI to reply only "Got part 1 of 2. Paste part 2." and wait; part 2
 always carries the job posting, the facts and the start instruction, so the AI never begins before it
 has the whole brief.
+
+## Privacy and analytics
+
+The builder keeps every answer in memory inside the browser tab; nothing is stored or sent. The only
+network request is privacy-friendly, self-hosted visitor analytics: page views, referrer, screen size,
+browser language and button clicks, so we can count how many people use the tool. No cookies, no form
+contents, no session recording, and the data is never sold or shared with marketers. The page also stops
+copied text from reaching the analytics script, and marks text fields and the prompt preview as blocked
+from recording. The Content-Security-Policy in `public/_headers` allows that one analytics host and
+nothing else.
 
 ## SEO and social sharing
 

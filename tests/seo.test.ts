@@ -55,4 +55,13 @@ describe('SEO and social sharing', () => {
     expect(readFileSync(new URL('public/robots.txt', root), 'utf8')).toContain(`Sitemap: ${SITE}sitemap.xml`);
     expect(readFileSync(new URL('public/sitemap.xml', root), 'utf8')).toContain(`<loc>${SITE}</loc>`);
   });
+
+  it('loads visitor analytics and allows only that host in the CSP', () => {
+    const src = html.match(/<script src="(https:\/\/[^"]+)" defer><\/script>/)?.[1] ?? '';
+    const host = new URL(src).origin;
+    expect(src).toContain('siteId=');
+    const headers = readFileSync(new URL('public/_headers', root), 'utf8');
+    expect(headers).toContain(`script-src 'self' ${host};`);
+    expect(headers).toContain(`connect-src ${host};`);
+  });
 });

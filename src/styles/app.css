@@ -93,6 +93,8 @@
   display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; border-radius: var(--r-lg);
   background: var(--ink); color: #C9D7D4; font-size: 14.5px; line-height: 1.6;
 }
+.privacy p { margin: 0 0 8px; }
+.privacy p:last-child { margin: 0; color: #9FB3AF; font-size: 13.5px; }
 .privacy b { color: #fff; display: block; font: 600 17px var(--serif); margin-bottom: 4px; letter-spacing: -.005em; }
 .privacy-ic { width: 40px; height: 40px; border-radius: 100px; flex: none; display: inline-flex; align-items: center; justify-content: center; background: rgba(191, 224, 218, .12); color: var(--tint); }
 .privacy-ic .i { width: 20px; height: 20px; }
