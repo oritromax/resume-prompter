@@ -29,5 +29,25 @@
     "S21": "HireFlow — How location still affects remote jobs [C]",
     "S22": "Mura — How to list AI-assisted development on a 2026 resume [C]",
     "S23": "Carried forward from your resume-writing skill (resumx, Huntr, MatchRate, TheLadders, NBER summaries) [C]"
-  }
+  },
+  "credits": [
+    {
+      "name": "mzupan/tech-resume",
+      "url": "https://github.com/mzupan/tech-resume",
+      "license": "MIT",
+      "used": "Interview question bank, level guidance, human-voice rules and word swaps, company context line"
+    },
+    {
+      "name": "Paramchoudhary/ResumeSkills",
+      "url": "https://github.com/Paramchoudhary/ResumeSkills",
+      "license": "MIT",
+      "used": "Finding numbers when you think you have none, weak-to-strong bullet teaching"
+    },
+    {
+      "name": "salehabbaas/resume-builder",
+      "url": "https://github.com/salehabbaas/resume-builder",
+      "license": "MIT",
+      "used": "Market spelling and date rules, bullet length styles, the decisions report"
+    }
+  ]
 }

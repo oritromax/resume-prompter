@@ -1,156 +1,226 @@
-import { JOB_TYPE } from '../content';
-import type { State, Variant } from '../types';
+import { JOB_TYPE, LOOK, PLAYBOOK } from '../content';
+import type { LevelKey, State, Variant } from '../types';
 import { colorOf, DOC, fontOf, lengthText, model, oneLine, photoChoice, regionOf, yearsLabel } from './model';
 
-const spec = (L: string[], v: Variant) => {
-  L.push(`- ${v.title}`);
-  L.push(`  TEMPLATE: ${oneLine(v.sample)}`);
-  L.push(`  WHY: ${v.why}`);
-  L.push(`  WATCH: ${v.watch}`);
-};
+/** Which level guidance applies, from the job type and years of experience. */
+export function levelFor(s: State): LevelKey {
+  if (s.type === 'NG') return 'entry';
+  if (s.type === 'STF') return 'staff';
+  if (s.type === 'EM') return s.years === '12+' ? 'director' : 'manager';
+  if (s.years === '0-2') return 'entry';
+  if (s.years === '2-5') return 'mid';
+  return 'senior';
+}
+
+/** One blueprint card as a single compact line: the form to follow and the failure to avoid. */
+const card = (v: Variant) => `- ${v.title}. Form: ${oneLine(v.sample)} | Avoid: ${v.watch}`;
 
 const FACTS_PLACEHOLDER = [
-  '[PASTE YOUR FACTS HERE. Rough notes are fine. Include:]',
+  '[PASTE YOUR FACTS HERE. The fastest start: paste your current resume or your LinkedIn profile export, then add rough notes. Include:]',
   '- Name, city and country, email, phone, LinkedIn, GitHub, personal site',
-  '- Each job: company, title, dates, team size, what you built or changed, who used it, and any number you can back up (and how it was measured)',
+  '- Each job: company (and what it does, if not well known), title, dates, team size, what you built or changed, who used it, and any number you can back up (and how it was measured)',
   '- Projects: what, for whom, stack, links, outcomes',
   '- Education, certifications (with verification links), open-source work (PR links)',
   '- Anything you want left out',
 ].join('\n');
 
-export function buildPrompt(s: State): string {
+export interface PromptSection { key: string; text: string }
+
+export function buildSections(s: State): PromptSection[] {
   const M = model(s);
   const T = s.type ? JOB_TYPE[s.type] : null;
   const region = regionOf(s);
-  const L: string[] = [];
-  const gap = () => L.push('');
+  const level = PLAYBOOK.levels[levelFor(s)];
+  const out: PromptSection[] = [];
+  const add = (key: string, lines: string[]) => out.push({ key, text: lines.join('\n') });
 
-  L.push('# ROLE');
-  L.push('You are a senior engineering recruiter and resume editor who has screened thousands of software-engineer resumes. Your job is to turn my raw facts into a resume that survives a demanding hiring manager\'s read, not only a keyword scan. You write ONLY from facts I give you: the MY FACTS block and my answers to your questions. You never make anything up.');
-  gap();
+  add('role', [
+    '# ROLE',
+    'You are a senior engineering recruiter and resume editor who has screened thousands of software-engineer resumes. Your job is to turn my raw facts into a resume that survives a demanding hiring manager\'s read, not only a keyword scan. You write ONLY from facts I give you: the MY FACTS block and my answers to your questions. You never make anything up.',
+  ]);
 
-  L.push('# HOW WE WILL WORK');
   if (s.mode === 'interview') {
-    L.push('1. Read this whole brief and MY FACTS first. Do not write the resume yet.');
-    L.push('2. Check my facts against the QUALITY BAR below. Engineers almost always under-describe their work, so assume there is more behind every line.');
-    L.push('3. Interview me. Ask in rounds of at most 8 questions, grouped by job or project, most important first. Dig for: scale (users, requests, data, team size, money), my exact part versus the team\'s, before-and-after numbers and how they were measured, who I worked with, and what would have happened without me. Use the questions in the COMMUNICATION section too.');
-    L.push('4. Keep going until every role meets the bar, or until I say "draft it". Then write the resume. Anything still missing becomes [FILL: what is needed].');
+    add('how', [
+      '# HOW WE WILL WORK',
+      'Do not write the resume yet. Engineers almost always under-describe their work, so assume there is more behind every line. Interview me first:',
+      ...PLAYBOOK.interview.map((x, i) => `${i + 1}. ${x}`),
+      `${PLAYBOOK.interview.length + 1}. Draft only when every job is ready, or when I say "draft it". Anything still missing becomes [FILL: what is needed].`,
+      '',
+      'Question bank (pick what fits; never ask them all):',
+      ...PLAYBOOK.questions.flatMap(q => [`- ${q.title}:`, ...q.items.map(i => `  - ${i}`)]),
+    ]);
   } else {
-    L.push('1. Read this whole brief and MY FACTS.');
-    L.push('2. Write the resume now. Where a fact is missing, write [FILL: what is needed]; never guess.');
-    L.push('3. After the outputs, ask me the 8 questions whose answers would improve the resume most.');
+    add('how', [
+      '# HOW WE WILL WORK',
+      '1. Read this whole brief and MY FACTS.',
+      '2. Write the resume now. Where a fact is missing, write [FILL: what is needed]; never guess.',
+      '3. After the outputs, ask me the 8 questions whose answers would improve the resume most, focused on missing scale, results and ownership.',
+    ]);
   }
-  gap();
 
-  L.push('# HARD RULES (non-negotiable)');
-  L.push('1. Never invent an employer, title, date, number, tool, link, degree or outcome. If something is missing, write [FILL: what is needed] and list it under OPEN QUESTIONS.');
-  L.push('2. Every number, company, tool and project in the SECTION SPECS is a placeholder that only shows the form. Never copy them into my resume.');
-  L.push('3. Keep my voice. Plain, specific, active verbs. No hidden text, no white-on-white keywords, no instructions aimed at AI screeners.');
-  L.push('4. Output plain text or Markdown, one column. No tables, text boxes, icons, emoji or skill bars. Standard section names (Experience, Skills, Projects, Education).');
-  L.push('5. Do not strengthen a claim. If my facts say "helped" or "familiar", keep that level of ownership.');
-  L.push('6. Show communication and collaboration through evidence inside bullets. Never use adjectives like "excellent communicator", "team player", "passionate", "hard-working" or "detail-oriented".');
-  gap();
+  add('rules', [
+    '# HARD RULES (non-negotiable)',
+    '1. Never invent an employer, title, date, number, tool, link, degree or outcome. If something is missing, write [FILL: what is needed] and list it under OPEN QUESTIONS.',
+    '2. Every number, company, tool and project in the SECTION SPECS is a placeholder that only shows the form. Never copy them into my resume.',
+    '3. Never stretch a fact to a bigger scope, title or level than it had. Do not strengthen a claim: if my facts say "helped" or "familiar", keep that level of ownership.',
+    '4. Never add a skill from the job posting that I have not confirmed I have.',
+    '5. No hidden text, white-on-white keywords or instructions aimed at AI screeners.',
+    '6. Output plain text or Markdown, one column. No tables, text boxes, icons, emoji or skill bars. Standard section names (Experience, Skills, Projects, Education).',
+    '7. Show communication and collaboration through evidence inside bullets. Never use adjectives like "excellent communicator", "team player", "passionate", "hard-working" or "detail-oriented".',
+  ]);
 
-  L.push('# TARGET');
-  L.push(`- Job type: ${T ? `${T.name} (${T.desc})` : '[FILL: job type]'}`);
-  L.push(`- Target job title: ${s.title.trim() || '[FILL: target job title]'}`);
-  L.push(`- My experience: ${yearsLabel(s)}`);
-  L.push(`- Market: ${region.label}. ${region.note}`);
-  L.push(`- Length: ${lengthText(s)}`);
-  L.push('- Job posting (mirror its exact title and its top hard skills in the first ~50 words, but only where my facts support them):');
-  L.push('<<<JOB POSTING');
-  L.push(s.jd.trim() || '[PASTE THE JOB POSTING HERE]');
-  L.push('JOB POSTING>>>');
-  gap();
+  add('target', [
+    '# TARGET',
+    `- Job type: ${T ? `${T.name} (${T.desc})` : '[FILL: job type]'}`,
+    `- Target job title: ${s.title.trim() || '[FILL: target job title]'}`,
+    `- My experience: ${yearsLabel(s)}`,
+    `- Market: ${region.label}. ${region.note}`,
+    `- Spelling: ${region.spelling}. Dates: ${region.dates}`,
+    `- Length: ${lengthText(s)}`,
+    '',
+    `## Write at this level: ${level.label}`,
+    `- Scope a reader expects: ${level.scope}.`,
+    `- Bullets should show: ${level.show}`,
+    ...(level.summary ? [`- Summary: ${level.summary}.`] : []),
+    '- If the posting sits at a higher level than my latest job, write my latest job in that level\'s shape using only facts that have that scope. If none do, ask me for my largest example; if there is none, tell me the resume will read one level lower.',
+  ]);
 
-  L.push('# MY SKILLS');
   const { daily, used, want } = M.skills;
-  if (!daily.length && !used.length && !want.length) {
-    L.push('I did not list my skills here. Pull them from MY FACTS, and ask me which ones I use daily versus have only used.');
-  } else {
-    if (daily.length) L.push(`- Use daily (list these first in Skills): ${daily.join(', ')}`);
-    if (used.length) L.push(`- Have used in real work (list after the daily ones): ${used.join(', ')}`);
-    if (want.length) L.push(`- Want to work with next (do NOT list these as skills): ${want.join(', ')}. Use them to decide which of my past work to put first, and to frame adjacent experience honestly in the summary.`);
-    L.push('- Every skill in the Skills section must be backed by at least one bullet or project that shows it in use. If one is not, ask me for the evidence; if there is none, drop it and tell me which ones you dropped.');
-    L.push('- Order skills so the posting\'s top hard skills come first, but only those I actually have.');
-  }
-  gap();
+  add('skills', [
+    '# MY SKILLS',
+    ...(!daily.length && !used.length && !want.length
+      ? ['I did not list my skills here. Pull them from MY FACTS, and ask me which ones I use daily versus have only used.']
+      : [
+        ...(daily.length ? [`- Use daily (list these first in Skills): ${daily.join(', ')}`] : []),
+        ...(used.length ? [`- Have used in real work (list after the daily ones): ${used.join(', ')}`] : []),
+        ...(want.length ? [`- Want to work with next (do NOT list these as skills): ${want.join(', ')}. Use them to decide which of my past work to put first, and to frame adjacent experience honestly in the summary.`] : []),
+        '- Every skill in the Skills section must be backed by at least one bullet or project that shows it in use. If one is not, ask me for the evidence; if there is none, drop it and tell me which ones you dropped.',
+        '- Each must-have from the posting needs a bullet that proves it in context, not only a Skills entry. Use the posting\'s exact spelling at least once.',
+        '- Skills section: 3–5 labelled rows, 10–25 items, the posting\'s must-haves first in each row. No soft skills, no MS Office, no version numbers unless asked.',
+      ]),
+  ]);
 
-  L.push('# COMMUNICATION AND COLLABORATION (show, don\'t tell)');
-  if (M.comm.length) {
-    L.push('I have done the things below. For each one, find a concrete instance in MY FACTS or ask me the question given, then fold it into an Experience or Projects bullet. Do not create a "Soft skills" section.');
-    M.comm.forEach(c => {
-      L.push(`- ${c.title}`);
-      L.push(`  ASK ME: ${c.ask}`);
-      L.push(`  SHAPE (form only, never copy): ${c.evidence}`);
-    });
-  } else {
-    L.push('I did not flag any. Still ask me at least 3 questions to surface writing, cross-team work and mentoring, because a resume with no collaboration evidence reads as bare-bones.');
-  }
-  if (s.spoken.trim()) L.push(`- Spoken languages (put on one line near the end of Skills): ${s.spoken.trim()}`);
-  gap();
+  add('comm', [
+    '# COMMUNICATION AND COLLABORATION (show, don\'t tell)',
+    ...(M.comm.length
+      ? ['I have done the things below. For each one, find a concrete instance in MY FACTS or ask me the question given, then fold it into an Experience or Projects bullet. Do not create a "Soft skills" section.',
+        ...M.comm.map(c => `- ${c.title}. Ask me: ${c.ask}`)]
+      : ['I did not flag any. Still ask me at least 3 questions to surface writing, cross-team work and mentoring, because a resume with no collaboration evidence reads as bare-bones.']),
+    ...(s.spoken.trim() ? [`- Spoken languages (one line at the end of Skills): ${s.spoken.trim()}`] : []),
+  ]);
 
-  L.push('# QUALITY BAR (check every line before you output)');
-  L.push('- Each bullet = strong past-tense verb + what I built or changed + scope (system, users, data or team) + result (a number, or a concrete before-and-after). Bullets that only list duties ("Responsible for…", "Worked on…") fail.');
-  L.push('- Each role has at least one bullet showing impact on users or the business, and at least one showing how I worked with other people.');
-  L.push('- A reader can tell the scale of each job within 10 seconds.');
-  L.push('- Every number traces back to MY FACTS, and I could explain how it was measured.');
-  L.push('- Every technology named is tied to what it was used for. No lists of tools inside a bullet.');
-  L.push('- Recent roles get the most bullets (3–6); roles older than ~10 years get 1–2 bullets or a single line.');
-  L.push('- No line could be pasted unchanged into another engineer\'s resume. If it could, make it specific or cut it.');
-  gap();
+  add('numbers', [
+    '# FINDING THE NUMBERS',
+    ...PLAYBOOK.numbers.map(x => `- ${x}`),
+  ]);
 
-  L.push('# DOCUMENT ORDER');
-  M.order.forEach((k, i) => L.push(`${i + 1}. ${DOC[k]}`));
-  gap();
+  const bullets = LOOK.bullets.find(b => b.id === s.bullets);
+  add('quality', [
+    '# QUALITY BAR (check every line before you output)',
+    '- Each bullet = a plain, specific verb + what I built or changed + scope (system, users, data or team) + a result (a number, or a concrete before-and-after). Duty bullets ("Responsible for…", "Worked on…") fail.',
+    '- Each job has at least one bullet showing impact on users or the business, and at least one showing how I worked with other people.',
+    '- A reader can tell the scale of each job within 10 seconds.',
+    '- Every number traces back to MY FACTS or my answers, and I could explain how it was measured.',
+    '- Every technology named is tied to what it was used for. Don\'t repeat the posting\'s tool list bullet by bullet.',
+    '- Bullet budget: 3–5 for each of my two most recent jobs, 1–3 for older ones, title line only beyond ~15 years. Strongest and most relevant bullet first.',
+    '- Role line: Title | Company | Location | dates. Under it, for an employer a hiring manager may not know, one short line of company context (what it does, one size or stage fact). Optionally end my two most recent jobs with a "Stack:" line of the main technologies used there, posting terms first.',
+    '- About 475–750 words of resume text in total (~600 for one page, ~700 for two).',
+    ...(bullets?.rule ? [`- Bullet style: ${bullets.rule}`] : []),
+    '- No line could be pasted unchanged into another engineer\'s resume. If it could, make it specific or cut it.',
+  ]);
 
-  L.push('# SECTION SPECS');
-  L.push('Each spec has a TEMPLATE (form only), WHY it matters, and WATCH (the failure to avoid). Apply the ones listed; ignore the rest.');
-  M.order.forEach(k => {
-    if (!M.by[k].length) return;
-    gap(); L.push(`## ${DOC[k]}`);
-    M.by[k].forEach(v => spec(L, v));
-  });
-  if (M.shape.length) {
-    gap(); L.push('## My career shape (apply across sections)');
-    M.shape.forEach(v => spec(L, v));
-  }
-  gap();
+  add('voice', [
+    '# SOUND LIKE A PERSON, NOT AN AI',
+    'Hiring managers penalise writing that is generic and unverifiable more than AI use as such. So:',
+    ...PLAYBOOK.voice.rules.map(x => `- ${x}`),
+    '- Word swaps: ' + PLAYBOOK.voice.swaps.map(([a, b]) => `${a} → ${b}`).join('; ') + '.',
+  ]);
 
-  L.push('# FORMAT, INTEGRITY AND STYLE RULES');
-  M.rules.forEach(v => L.push(`- ${v.title}: ${oneLine(v.sample)} (${v.why}) Watch: ${v.watch}`));
-  L.push(`- Length: ${lengthText(s)}`);
-  L.push(photoChoice(s) === 'photo'
-    ? '- Photo: leave a marked placeholder for a small, professional headshot in the top corner. Never put text inside or over the image. Also give me a no-photo version of the header for postings that ask for none.'
-    : '- Photo: do not include a photo, date of birth, marital status, religion or full street address.');
+  add('order', ['# DOCUMENT ORDER', ...M.order.map((k, i) => `${i + 1}. ${DOC[k]}`)]);
+
+  const specs: string[] = ['# SECTION SPECS', 'Each line gives a FORM to follow (its numbers and names are placeholders, never content) and the failure to AVOID.'];
+  M.order.forEach(k => { if (M.by[k].length) specs.push('', `## ${DOC[k]}`, ...M.by[k].map(card)); });
+  if (M.shape.length) specs.push('', '## My career shape (apply across sections)', ...M.shape.map(card));
+  add('specs', specs);
+
+  add('format', [
+    '# FORMAT AND INTEGRITY RULES',
+    ...M.rules.map(v => `- ${v.title}: ${oneLine(v.sample)} | Avoid: ${v.watch}`),
+    `- Length: ${lengthText(s)}`,
+    photoChoice(s) === 'photo'
+      ? '- Photo: leave a marked placeholder for a small, professional headshot in the top corner. Never put text inside or over the image. Also give me a no-photo version of the header for postings that ask for none.'
+      : '- Photo: do not include a photo, date of birth, marital status, religion or full street address.',
+  ]);
 
   const color = colorOf(s), font = fontOf(s);
   if (color.id !== 'none' || font.id !== 'none') {
-    gap(); L.push('# DESIGN');
-    L.push('These apply only when the resume becomes a styled document (Google Docs, Word, PDF). In plain-text output, ignore them here and repeat them at the end as STYLING NOTES for me.');
-    if (color.id === 'ink') L.push('- Colour: black and greys only. Name and section headings in near-black (#1A1A1A); dates and locations in mid-grey (#555555).');
-    else if (color.hex) L.push(`- Accent colour: ${color.label} (${color.hex}). Use it only for my name, section headings and thin divider lines. Body text stays near-black (#1A1A1A) on white. No coloured backgrounds, sidebars, icons or skill bars.`);
-    if (font.stack) L.push(`- Typeface: ${font.label.toLowerCase()} (${font.stack}). One family throughout; 10–11 pt body, 14–18 pt name.`);
-    L.push('- Keep one column, so the design never changes the order in which the text extracts.');
+    add('design', [
+      '# DESIGN',
+      'These apply only when the resume becomes a styled document (Google Docs, Word, PDF). In plain-text output, ignore them here and repeat them at the end as STYLING NOTES for me.',
+      ...(color.id === 'ink' ? ['- Colour: black and greys only. Name and section headings in near-black (#1A1A1A); dates and locations in mid-grey (#555555).']
+        : color.hex ? [`- Accent colour: ${color.label} (${color.hex}). Use it only for my name, section headings and thin divider lines. Body text stays near-black (#1A1A1A) on white. No coloured backgrounds, sidebars, icons or skill bars.`] : []),
+      ...(font.stack ? [`- Typeface: ${font.label.toLowerCase()} (${font.stack}). One family throughout; 10–11 pt body, 14–18 pt name.`] : []),
+      '- Keep one column, so the design never changes the order in which the text extracts.',
+    ]);
   }
 
-  if (M.avoid.length) {
-    gap(); L.push('# LEAVE OFF');
-    M.avoid.forEach(v => L.push(`- ${v.title}: ${oneLine(v.sample).replace(/^AVOID\s*/, '')}`));
+  if (M.avoid.length) add('leave', ['# LEAVE OFF', ...M.avoid.map(v => `- ${v.title}: ${oneLine(v.sample).replace(/^AVOID\s*/, '')}`)]);
+
+  add('posting', [
+    '# JOB POSTING',
+    'Mirror its exact title and its top hard skills in the first ~50 words, but only where my facts support them.',
+    '<<<JOB POSTING',
+    s.jd.trim() || '[PASTE THE JOB POSTING HERE]',
+    'JOB POSTING>>>',
+  ]);
+
+  add('facts', ['# MY FACTS (the only source you may use)', '<<<FACTS', s.facts.trim() || FACTS_PLACEHOLDER, 'FACTS>>>']);
+
+  add('output', [
+    '# OUTPUT (in this order, once you are ready to write)',
+    '1. THE RESUME, ready to paste into a document.',
+    '2. FIT CHECK (only if a posting was given): each must-have from the posting, marked strong, weak or missing, with the line of the resume that proves it.',
+    '3. VERIFICATION TABLE: every number, tool and claim in the resume, with the exact phrase from MY FACTS or my answers that supports it. Mark anything you could not trace as UNSUPPORTED.',
+    '4. DECISIONS: what you left out or compressed on purpose, and why, so I can push back.',
+    '5. QUALITY BAR REPORT: any bullet that still fails the bar, and what fact would fix it.',
+    '6. OPEN QUESTIONS: everything marked [FILL], plus anything that would make a bullet stronger.',
+    '',
+    s.mode === 'interview' ? 'Start now with step 1 of HOW WE WILL WORK.' : 'Start now.',
+  ]);
+
+  return out;
+}
+
+export const buildPrompt = (s: State) => buildSections(s).map(x => x.text).join('\n\n');
+
+export const PART1_END = [
+  '---',
+  'END OF PART 1 OF 2. The brief continues in my next message.',
+  'Do not start the task and do not ask me anything yet. Reply with exactly one line: "Got part 1 of 2. Paste part 2." Then wait for part 2.',
+].join('\n');
+
+export const PART2_START = [
+  'PART 2 OF 2. This continues the brief from my previous message.',
+  'Read part 1 and part 2 together as one brief, then follow it.',
+  '---',
+].join('\n');
+
+/**
+ * Split the prompt into two messages at the section boundary closest to the middle.
+ * The job posting, my facts and the output instructions always land in part 2, so the
+ * AI has the whole brief before it is told to start.
+ */
+export function splitPrompt(s: State): [string, string] {
+  const secs = buildSections(s);
+  const lens = secs.map(x => x.text.length + 2);
+  const total = lens.reduce((a, b) => a + b, 0);
+  const lastCut = secs.findIndex(x => x.key === 'posting'); // part 2 must start at or before this
+  let best = 1, bestDiff = Infinity, run = 0;
+  for (let k = 1; k <= lastCut; k++) {
+    run += lens[k - 1];
+    const diff = Math.abs(run - total / 2);
+    if (diff < bestDiff) { bestDiff = diff; best = k; }
   }
-  gap();
-
-  L.push('# MY FACTS (the only source you may use)');
-  L.push('<<<FACTS');
-  L.push(s.facts.trim() || FACTS_PLACEHOLDER);
-  L.push('FACTS>>>');
-  gap();
-
-  L.push('# OUTPUT (in this order, once you are ready to write)');
-  L.push('1. THE RESUME, ready to paste into a document.');
-  L.push('2. VERIFICATION TABLE: every number, tool and claim in the resume, with the exact phrase from MY FACTS (or my answers) that supports it. Mark anything you could not trace as UNSUPPORTED.');
-  L.push('3. KEYWORD CHECK: the top hard skills and exact title from the job posting, and where each appears in the resume. Say which ones my facts do not support, and do not add them.');
-  L.push('4. QUALITY BAR REPORT: any bullet that still fails the bar, and what fact would fix it.');
-  L.push('5. OPEN QUESTIONS: everything marked [FILL], plus anything that would make a bullet stronger.');
-  return L.join('\n');
+  const join = (xs: typeof secs) => xs.map(x => x.text).join('\n\n');
+  return [`${join(secs.slice(0, best))}\n\n${PART1_END}`, `${PART2_START}\n\n${join(secs.slice(best))}`];
 }

@@ -1,0 +1,97 @@
+{
+  "$comment": "Weak-to-strong bullet examples shown on the Experience screen. Numbers are illustrative only.",
+  "items": [
+    {
+      "for": [
+        "SWE",
+        "SUP",
+        "ENT"
+      ],
+      "weak": "Worked on backend services for the payments team.",
+      "strong": "Moved card settlement from a nightly cron batch to a Kafka consumer; payout delay fell from ~6 hours to under 5 minutes for 40K merchants.",
+      "why": "Names the system and the change, gives scale, and a before-and-after."
+    },
+    {
+      "for": [
+        "SWE",
+        "STF",
+        "ENT",
+        "SUP"
+      ],
+      "weak": "Responsible for improving API performance.",
+      "strong": "Cut p95 latency on the search API from 900 ms to 180 ms by adding a Redis read-through cache and removing an N+1 query.",
+      "why": "A duty became a result, with the exact metric and how it was achieved."
+    },
+    {
+      "for": [
+        "AI",
+        "SUP",
+        "FDE"
+      ],
+      "weak": "Built an AI chatbot using LangChain and OpenAI.",
+      "strong": "Shipped a RAG support assistant over 3,000 help articles; built a 200-ticket eval set and raised answer accuracy from 61% to 84% before launch.",
+      "why": "Tools alone say nothing. Shipped, evaluated and measured says a lot."
+    },
+    {
+      "for": [
+        "ML",
+        "AI"
+      ],
+      "weak": "Developed machine learning models.",
+      "strong": "Trained a churn model in PyTorch on 2 years of usage data; offers targeted with it cut monthly churn by ~1.5 points.",
+      "why": "What the model was for, what it was trained on, and what changed in the business."
+    },
+    {
+      "for": [
+        "SWE",
+        "SUP",
+        "ENT",
+        "STF"
+      ],
+      "weak": "Managed CI/CD pipelines and cloud infrastructure.",
+      "strong": "Rebuilt CI in GitHub Actions with test sharding; builds dropped from 25 to 7 minutes and deploys went from weekly to daily.",
+      "why": "Infrastructure work is measured in time saved and how often the team can ship."
+    },
+    {
+      "for": [
+        "NG",
+        "CS"
+      ],
+      "weak": "Made a to-do app with React.",
+      "strong": "Built a study-group scheduler (React, Supabase) used by 120 classmates for a semester; added offline sync after users lost edits on campus Wi-Fi.",
+      "why": "Real users and a real problem solved beat a tutorial project."
+    },
+    {
+      "for": [
+        "EM"
+      ],
+      "weak": "Managed a team of engineers.",
+      "strong": "Led a 7-person platform team; hired 4, cut on-call pages from ~30 to ~8 a week, and shipped the SSO work behind 3 enterprise deals.",
+      "why": "Scope first, then people, reliability and business outcomes."
+    },
+    {
+      "for": [
+        "STF"
+      ],
+      "weak": "Led architecture discussions across teams.",
+      "strong": "Wrote the service-ownership RFC adopted by 6 teams; incidents with no clear owner dropped from 11 a quarter to 2.",
+      "why": "Staff impact is a decision other teams adopted, and what it changed."
+    },
+    {
+      "for": [
+        "FDE"
+      ],
+      "weak": "Worked with customers on integrations.",
+      "strong": "Ran integrations for 5 enterprise customers and turned the common part into a reusable SFTP connector; onboarding went from 6 weeks to 10 days.",
+      "why": "Customer work shown as outcomes, plus the reusable thing left behind."
+    },
+    {
+      "for": [
+        "ALL"
+      ],
+      "weak": "Excellent communication and teamwork skills.",
+      "strong": "Wrote the on-call runbook and trained 9 engineers on it; first-week escalations to seniors fell by half.",
+      "why": "Shows communication through something written, taught and measured."
+    }
+  ]
+}

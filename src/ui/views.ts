@@ -1,7 +1,9 @@
-import { COMM, GRADES, JOB_TYPE, JOB_TYPES, LOOK, SECTION, SITUATIONS, SOURCES, STACK, YEARS } from '../content';
+import { COMM, CREDITS, EXAMPLES, GRADES, JOB_TYPE, JOB_TYPES, LOOK, SECTION, SITUATIONS, SOURCES, STACK, YEARS } from '../content';
+import { buildPrompt, splitPrompt } from '../logic/prompt';
 import { BEFORE_YOU_SEND } from '../logic/checklist';
 import { DOC, colorOf, fontOf, model, oneLine, skillsByLevel } from '../logic/model';
 import { defaults, lengthFor, photoChoice, pickable, recommendedPhoto, regionOf, selected, visible } from '../logic/selection';
+import { nextPart } from '../state';
 import type { State, Variant } from '../types';
 import { icon } from './icons';
 import { PHASES, STEPS, STEP_INTRO, type Step } from './steps';
@@ -75,7 +77,7 @@ export function actionsHTML(s: State) {
     <button class="btn ghost" data-a="back" ${s.step === 0 ? 'disabled' : ''}>${icon('arrowLeft')}<span>Back</span></button>
     <div class="actions-mid"><span class="prog"><i style="width:${((s.step + 1) / STEPS.length) * 100}%"></i></span>
       <span class="prog-t">${s.step + 1} / ${STEPS.length}</span></div>
-    ${last ? `<button class="btn" data-a="copy" data-v="prompt" ${s.policy === 'forbid' ? 'disabled' : ''}>${icon('copy')}<span>Copy prompt</span></button>`
+    ${last ? `<button class="btn" data-a="copy" data-v="${s.split ? 'part' + nextPart(s) : 'prompt'}" ${s.policy === 'forbid' ? 'disabled' : ''}>${icon('copy')}<span>${s.split ? `Copy part ${nextPart(s)} of 2` : 'Copy prompt'}</span></button>`
       : `<button class="btn primary" data-a="next" ${st.id === 'role' && !s.type ? 'disabled' : ''}><span class="full">${st.id === 'look' ? 'Build my prompt' : `Next: ${esc(next.label)}`}</span><span class="short">${st.id === 'look' ? 'Build prompt' : 'Next'}</span>${icon('arrowRight')}</button>`}`;
 }
 
@@ -155,7 +157,7 @@ function youHTML(s: State) {
       <h2 class="card-h">${icon('globe')}Where are the jobs?</h2>
       <p class="card-p">Norms differ by market: photos, personal details, even how long a resume should be.</p>
       <div class="chips">${LOOK.regions.map(r => `<button class="opt ${s.region === r.id ? 'on' : ''}" data-a="region" data-v="${r.id}" aria-pressed="${s.region === r.id}">${esc(r.label)}</button>`).join('')}</div>
-      <p class="note">${icon('info')}${esc(region.note)}</p>
+      <p class="note">${icon('info')}<span>${esc(region.note)} Spelling: ${esc(region.spelling)}.</span></p>
     </section>
     <section class="card two">
       <div>
@@ -238,6 +240,23 @@ function vcardHTML(v: Variant, on: boolean, suggested: boolean) {
   </article>`;
 }
 
+function examplesHTML(s: State) {
+  const t = s.type || '';
+  const mine = EXAMPLES.filter(e => e.for.includes(t));
+  const rest = EXAMPLES.filter(e => !e.for.includes(t));
+  const shown = [...mine, ...rest.filter(e => e.for.includes('ALL'))].slice(0, 3);
+  const more = EXAMPLES.filter(e => !shown.includes(e));
+  const ex = (e: typeof EXAMPLES[number]) => `<div class="ex">
+    <p class="ex-w"><span>${icon('x')}Bare-bones</span>${esc(e.weak)}</p>
+    <p class="ex-s"><span>${icon('check')}Specific</span>${esc(e.strong)}</p>
+    <p class="ex-y">${esc(e.why)}</p></div>`;
+  return `<section class="exbox">
+    <div class="exbox-h"><h2>${icon('bulb')}What good looks like</h2><p>The prompt pushes the AI from the left column to the right one, by asking you for the missing facts. Numbers here are illustrative.</p></div>
+    <div class="exs">${shown.map(ex).join('')}</div>
+    ${more.length ? `<details class="exmore"><summary>${plural(more.length, 'more example')}${icon('chevron')}</summary><div class="exs">${more.map(ex).join('')}</div></details>` : ''}
+  </section>`;
+}
+
 function blueprintHTML(s: State, st: Step) {
   const sel = selected(s), def = defaults(s);
   const secs = st.secs!.map(i => {
@@ -259,6 +278,7 @@ function blueprintHTML(s: State, st: Step) {
     <button class="linkbtn" data-a="resetsec" data-v="${st.secs!.join(',')}">${icon('reset')}Back to suggestions</button>
     <span class="legend-g" title="${esc(Object.entries(GRADES).map(([k, v]) => `${k}: ${v}`).join('\n'))}">Evidence: <span class="grade g-A">A</span>study <span class="grade g-B">B</span>guide <span class="grade g-C">C</span>opinion <span class="grade g-J">J</span>judgment</span>
   </div>
+  ${st.id === 'exp' ? examplesHTML(s) : ''}
   <nav class="secnav">${st.secs!.map(i => `<a href="#sec-${i}"><span>${i}</span>${esc(SECTION[i].title)}</a>`).join('')}</nav>
   ${secs}`;
 }
@@ -304,6 +324,11 @@ function lookHTML(s: State) {
         <h2 class="card-h">${icon('type')}Typeface <em>Optional</em></h2>
         ${seg('Typeface', LOOK.type.map(t => [t.id, t.label] as [string, string]), s.font, 'font')}
       </section>
+      <section class="card">
+        <h2 class="card-h">${icon('list')}Bullet length <em>Optional</em></h2>
+        ${seg('Bullet length', LOOK.bullets.map(b => [b.id, b.label] as [string, string]), s.bullets, 'bullets')}
+        ${LOOK.bullets.find(b => b.id === s.bullets)?.desc ? `<p class="note">${icon('info')}${esc(LOOK.bullets.find(b => b.id === s.bullets)!.desc)}</p>` : ''}
+      </section>
     </div>
     <div class="look-r"><div class="look-sticky"><div class="pv-cap">${icon('eye')}Rough preview</div>${previewHTML(s)}
       <p class="pv-note">${s.color === 'none' && s.font === 'none' ? 'No design rules: the prompt leaves styling to you.' : 'Only these choices go into the prompt. The AI still writes one clean, parser-friendly column.'}</p></div></div>
@@ -319,6 +344,25 @@ export function highlightPrompt(p: string) {
       .replace(/(\[(?:FILL|PASTE)[^\]]*\])/g, '<span class="pf">$1</span>')
       .replace(/^(&lt;&lt;&lt;\w+(?: \w+)?|\w+(?: \w+)?&gt;&gt;&gt;)$/, '<span class="pm">$1</span>');
   }).join('\n');
+}
+
+const SPLIT_AT = 12000;
+
+export function promptViewHTML(s: State) {
+  const forbid = s.policy === 'forbid';
+  if (!s.split) {
+    return `<div class="pbar"><button class="btn primary" data-a="copy" data-v="prompt" ${forbid ? 'disabled' : ''}>${icon('copy')}<span>Copy prompt</span></button>
+      <button class="btn ghost" data-a="dl">${icon('download')}<span>Download .md</span></button></div>
+    <pre class="prompt" id="prompt">${highlightPrompt(buildPrompt(s))}</pre>`;
+  }
+  const parts = splitPrompt(s);
+  return parts.map((p, i) => {
+    const n = (i + 1) as 1 | 2, done = s.copied[i], next = nextPart(s) === n;
+    return `<div class="part ${next ? 'next' : ''} ${done ? 'done' : ''}">
+      <div class="part-h"><span class="part-n">${done ? icon('check') : n}</span><div><b>Part ${n} of 2</b><span>${p.length.toLocaleString()} characters · ${n === 1 ? 'the AI replies "Got part 1" and waits' : 'the AI reads both parts, then starts'}</span></div>
+        <button class="btn ${next ? 'primary' : 'ghost'}" data-a="copy" data-v="part${n}" ${forbid ? 'disabled' : ''}>${icon('copy')}<span>${done ? 'Copy again' : `Copy part ${n}`}</span></button></div>
+      <pre class="prompt short">${highlightPrompt(p)}</pre></div>`;
+  }).join('') + `<div class="pbar"><button class="btn ghost" data-a="dl">${icon('download')}<span>Download both as .md</span></button></div>`;
 }
 
 function outHTML(s: State, prompt: string) {
@@ -337,10 +381,10 @@ function outHTML(s: State, prompt: string) {
   ${forbid ? `<div class="warnbox">${icon('warn')}<div><b>The posting says applications must not use AI.</b> Don't paste this prompt into an AI for this one. Use the checklist tab and write it yourself.</div></div>` : ''}
   <div class="stats">
     <div><b data-stat="chars">${prompt.length.toLocaleString()}</b><span>characters</span></div>
+    <div><b>${s.split ? 2 : 1}</b><span>${s.split ? 'messages' : 'message'}</span></div>
     <div><b data-stat="tokens">~${Math.round(prompt.length / 4).toLocaleString()}</b><span>tokens</span></div>
     <div><b>${specs}</b><span>section rules</span></div>
     <div><b>${M.skills.daily.length + M.skills.used.length}</b><span>skills to prove</span></div>
-    <div><b>${M.comm.length}</b><span>collab signals</span></div>
   </div>
   <div class="out">
     <div class="out-l">
@@ -352,15 +396,22 @@ function outHTML(s: State, prompt: string) {
         </div>
       </section>
       <section class="card">
+        <h2 class="card-h">${icon('copy')}How do you want to send it?</h2>
+        <div class="opts2">
+          <button class="optcard ${!s.split ? 'on' : ''}" data-a="split" data-v="0" aria-pressed="${!s.split}"><span class="optcard-ic">${icon('file')}</span><b>One message${prompt.length <= SPLIT_AT ? '<em>recommended</em>' : ''}</b><span>Simplest. Works in ChatGPT, Claude and Gemini for prompts this size.</span></button>
+          <button class="optcard ${s.split ? 'on' : ''}" data-a="split" data-v="1" aria-pressed="${s.split}"><span class="optcard-ic">${icon('layers')}</span><b>Two messages${prompt.length > SPLIT_AT ? '<em>recommended</em>' : ''}</b><span>For long prompts, free plans and phones. Part 1 tells the AI to wait for part 2.</span></button>
+        </div>
+      </section>
+      <section class="card">
         <h2 class="card-h">${icon('file')}Add your material <em>Optional</em></h2>
         <p class="card-p">Paste here to bake it into the prompt, or leave blank and paste it into the AI later.</p>
         <label class="field"><span>Job posting</span><textarea id="f-jd" rows="5" placeholder="Paste the full job posting">${esc(s.jd)}</textarea></label>
-        <label class="field"><span>Your facts <em>Rough notes are fine. Jobs, dates, what you built, numbers, links.</em></span><textarea id="f-facts" rows="8" placeholder="Acme Corp, Backend Engineer, 2022–now&#10;- moved payments to Kafka, team of 4&#10;- p95 latency 800ms → 200ms (Grafana)&#10;…">${esc(s.facts)}</textarea></label>
+        <label class="field"><span>Your facts <em>Fastest start: paste your current resume or LinkedIn export, then add rough notes.</em></span><textarea id="f-facts" rows="8" placeholder="Acme Corp, Backend Engineer, 2022–now&#10;- moved payments to Kafka, team of 4&#10;- p95 latency 800ms → 200ms (Grafana)&#10;…">${esc(s.facts)}</textarea></label>
         <p class="note">${icon('lock')}Stays in this tab. Nothing is uploaded.</p>
       </section>
       <section class="card howto">
         <h2 class="card-h">${icon('list')}Then</h2>
-        <ol><li>Copy the prompt.</li><li>Paste it into a new chat in ChatGPT, Claude or Gemini.</li><li>Answer its questions with real detail. Say <code>draft it</code> when you're done.</li><li>Check its verification table against your own records before you send anything.</li></ol>
+        <ol><li>${s.split ? 'Copy part 1, send it, wait for "Got part 1", then copy and send part 2.' : 'Copy the prompt.'}</li><li>Paste it into a new chat in ChatGPT, Claude or Gemini.</li><li>Answer its questions with real detail. Say <code>draft it</code> when you're done.</li><li>Check its verification table against your own records before you send anything.</li></ol>
       </section>
     </div>
     <div class="out-r">
@@ -369,17 +420,18 @@ function outHTML(s: State, prompt: string) {
         <button role="tab" aria-selected="${s.tab === 'checklist'}" class="${s.tab === 'checklist' ? 'on' : ''}" data-a="tab" data-v="checklist">${icon('list')}Checklist</button>
       </div>
       <div class="${s.tab === 'prompt' ? '' : 'hide'}">
-        <div class="pbar"><button class="btn primary" data-a="copy" data-v="prompt" ${forbid ? 'disabled' : ''}>${icon('copy')}<span>Copy prompt</span></button>
-          <button class="btn ghost" data-a="dl">${icon('download')}<span>Download .md</span></button><span class="ok" id="ok-prompt" role="status"></span></div>
-        <pre class="prompt" id="prompt">${highlightPrompt(prompt)}</pre>
+        <div id="prompt-view">${promptViewHTML(s)}</div>
       </div>
       <div class="${s.tab === 'checklist' ? '' : 'hide'}">
-        <div class="pbar"><button class="btn primary" data-a="copy" data-v="checklist">${icon('copy')}<span>Copy checklist</span></button><span class="ok" id="ok-checklist" role="status"></span></div>
+        <div class="pbar"><button class="btn primary" data-a="copy" data-v="checklist">${icon('copy')}<span>Copy checklist</span></button></div>
         <div class="checklist">${check}</div>
       </div>
     </div>
   </div>
-  <details class="srcbox"><summary>${icon('info')}Sources behind the suggestions</summary><ul>${Object.keys(SOURCES).map(k => `<li><b>${k}</b> ${esc(SOURCES[k])}</li>`).join('')}</ul></details>`;
+  <details class="srcbox"><summary>${icon('info')}Sources and credits</summary>
+    <h3>Research behind the suggestions</h3><ul>${Object.keys(SOURCES).map(k => `<li><b>${k}</b> ${esc(SOURCES[k])}</li>`).join('')}</ul>
+    <h3>Built on open-source work</h3><ul class="credits">${CREDITS.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a> (${esc(c.license)}): ${esc(c.used)}</li>`).join('')}</ul>
+  </details>`;
 }
 
 export function screenHTML(s: State, prompt: () => string) {

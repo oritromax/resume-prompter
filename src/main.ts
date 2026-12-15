@@ -3,12 +3,12 @@ import './styles/base.css';
 import './styles/app.css';
 import { STACK, VARIANT } from './content';
 import { buildChecklistMD } from './logic/checklist';
-import { buildPrompt } from './logic/prompt';
+import { buildPrompt, splitPrompt } from './logic/prompt';
 import { lengthFor, selected, toggle } from './logic/selection';
 import { S, reset } from './state';
 import type { AiPolicy, Level, Mode } from './types';
 import { STEPS } from './ui/steps';
-import { actionsHTML, highlightPrompt, railHTML, screenHTML, shellHTML, stepperHTML } from './ui/views';
+import { actionsHTML, promptViewHTML, railHTML, screenHTML, shellHTML, stepperHTML } from './ui/views';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
@@ -46,10 +46,13 @@ function refresh() {
   window.scrollTo({ top: y, ...instant });
 }
 
+/** Update the prompt preview in place (typing in the posting or facts boxes must not lose focus). */
 function refreshPrompt() {
+  S.copied = [false, false];
   const p = buildPrompt(S);
-  const el = $('#prompt');
-  if (el) el.innerHTML = highlightPrompt(p);
+  const view = $('#prompt-view');
+  if (view) view.innerHTML = promptViewHTML(S);
+  $('#actions')!.innerHTML = actionsHTML(S);
   const chars = $('[data-stat="chars"]'), tokens = $('[data-stat="tokens"]');
   if (chars) chars.textContent = p.length.toLocaleString();
   if (tokens) tokens.textContent = '~' + Math.round(p.length / 4).toLocaleString();
@@ -114,12 +117,32 @@ function toast(msg: string) {
   setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2000);
 }
 
-async function copy(kind: 'prompt' | 'checklist') {
-  const text = kind === 'prompt' ? buildPrompt(S) : buildChecklistMD(S);
-  const label = kind === 'prompt' ? 'Prompt' : 'Checklist';
+type CopyKind = 'prompt' | 'checklist' | 'part1' | 'part2';
+const COPY_LABEL: Record<CopyKind, string> = {
+  prompt: 'Prompt copied to clipboard',
+  checklist: 'Checklist copied to clipboard',
+  part1: 'Part 1 copied. Send it, wait for "Got part 1", then copy part 2.',
+  part2: 'Part 2 copied. Send it and the AI will start.',
+};
+
+async function copy(kind: CopyKind) {
+  const text = kind === 'checklist' ? buildChecklistMD(S)
+    : kind === 'prompt' ? buildPrompt(S)
+    : splitPrompt(S)[kind === 'part1' ? 0 : 1];
+  const ok = await writeClipboard(text);
+  toast(ok ? COPY_LABEL[kind] : 'Copy failed: select the text and copy it manually');
+  if (ok && (kind === 'part1' || kind === 'part2')) {
+    S.copied[kind === 'part1' ? 0 : 1] = true;
+    const view = $('#prompt-view');
+    if (view) view.innerHTML = promptViewHTML(S);
+    $('#actions')!.innerHTML = actionsHTML(S);
+  }
+}
+
+async function writeClipboard(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
-    toast(`${label} copied to clipboard`);
+    return true;
   } catch {
     const t = document.createElement('textarea');
     t.value = text;
@@ -130,12 +153,13 @@ async function copy(kind: 'prompt' | 'checklist') {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch { ok = false; }
     t.remove();
-    toast(ok ? `${label} copied to clipboard` : 'Copy failed: select the text and copy it manually');
+    return ok;
   }
 }
 
 function download() {
-  const blob = new Blob([buildPrompt(S)], { type: 'text/markdown' });
+  const text = S.split ? splitPrompt(S).map((p, i) => `<!-- ===== PART ${i + 1} OF 2: send as its own message ===== -->\n\n${p}`).join('\n\n') : buildPrompt(S);
+  const blob = new Blob([text], { type: 'text/markdown' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -207,9 +231,11 @@ document.addEventListener('click', e => {
     case 'photo': S.photo = v as 'none' | 'photo'; refresh(); break;
     case 'color': S.color = v; refresh(); break;
     case 'font': S.font = v; refresh(); break;
-    case 'mode': S.mode = v as Mode; refresh(); break;
+    case 'mode': S.mode = v as Mode; S.copied = [false, false]; refresh(); break;
     case 'tab': S.tab = v as 'prompt' | 'checklist'; refresh(); break;
-    case 'copy': void copy(v as 'prompt' | 'checklist'); break;
+    case 'copy': void copy(v as CopyKind); break;
+    case 'split': S.split = v === '1'; S.copied = [false, false]; refresh(); break;
+    case 'bullets': S.bullets = v; refresh(); break;
     case 'dl': download(); break;
     case 'reset': openConfirm(); break;
     case 'confirm-no': closeConfirm(); break;

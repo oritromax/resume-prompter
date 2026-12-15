@@ -17,7 +17,7 @@ const raw = {
   file: FileText, globe: Globe, image: Image, imageOff: ImageOff, info: Info, bulb: Lightbulb, list: ListChecks,
   lock: Lock, chat: MessagesSquare, palette: Palette, plus: Plus, reset: RotateCcw, search: Search,
   shield: ShieldCheck, sparkles: Sparkles, star: Star, terminal: Terminal, warn: TriangleAlert, type: Type,
-  wand: WandSparkles, wrench: Wrench, x: X, route: Route,
+  wand: WandSparkles, wrench: Wrench, x: X, route: Route, layers: Layers,
   // job types
   AI: Sparkles, ML: BrainCircuit, SWE: Code, STF: Layers, EM: Users, NG: GraduationCap, CS: Route,
   SUP: Rocket, FDE: Handshake, ENT: Building2,

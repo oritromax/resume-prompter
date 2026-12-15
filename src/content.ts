@@ -1,10 +1,12 @@
-import type { CommItem, JobType, LookContent, Rules, Section, StackContent, Variant } from './types';
+import type { CommItem, Credit, Example, JobType, LookContent, Playbook, Rules, Section, StackContent, Variant } from './types';
 import jobTypes from './content/job-types.json';
 import rulesJson from './content/rules.json';
 import sourcesJson from './content/sources.json';
 import stackJson from './content/stack.json';
 import commJson from './content/communication.json';
 import lookJson from './content/look.json';
+import playbookJson from './content/playbook.json';
+import examplesJson from './content/examples.json';
 
 const files = import.meta.glob<{ default: Omit<Section, 'variants'> & { variants: Omit<Variant, 'section'>[] } }>(
   './content/sections/*.json', { eager: true });
@@ -24,6 +26,9 @@ export const SOURCES = sourcesJson.sources as Record<string, string>;
 export const STACK = stackJson as unknown as StackContent;
 export const COMM = commJson.items as CommItem[];
 export const LOOK = lookJson as unknown as LookContent;
+export const PLAYBOOK = playbookJson as unknown as Playbook;
+export const EXAMPLES = examplesJson.items as Example[];
+export const CREDITS = sourcesJson.credits as Credit[];
 
 export const YEARS: [string, string][] = [
   ['0-2', 'Under 2 years'], ['2-5', '2–5 years'], ['5-8', '5–8 years'], ['8-12', '8–12 years'], ['12+', '12+ years'],

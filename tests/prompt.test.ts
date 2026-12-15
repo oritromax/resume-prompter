@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { RULES, SECTIONS, VARIANT } from '../src/content';
 import { buildChecklistMD } from '../src/logic/checklist';
 import { model } from '../src/logic/model';
-import { buildPrompt } from '../src/logic/prompt';
+import { buildPrompt, buildSections, levelFor, PART1_END, splitPrompt } from '../src/logic/prompt';
 import { peers, selected, toggle } from '../src/logic/selection';
 import { initialState } from '../src/state';
 import type { State } from '../src/types';
@@ -63,7 +63,8 @@ describe('prompt', () => {
     expect(p).toContain('# MY FACTS');
   });
   it('interview mode asks before writing; direct mode writes now', () => {
-    expect(buildPrompt(make({ mode: 'interview' }))).toContain('Interview me.');
+    expect(buildPrompt(make({ mode: 'interview' }))).toContain('Interview me first');
+    expect(buildPrompt(make({ mode: 'interview' }))).toContain("can't honestly claim");
     expect(buildPrompt(make({ mode: 'direct' }))).toContain('Write the resume now.');
   });
   it('says nothing about design when no look is chosen', () => {
@@ -91,7 +92,7 @@ describe('prompt', () => {
   it('turns communication picks into questions, not adjectives', () => {
     const p = buildPrompt(make({ comm: { mentoring: true } }));
     expect(p).toContain('Mentoring and growing other engineers');
-    expect(p).toContain('ASK ME: How many people');
+    expect(p).toContain('Ask me: How many people');
     expect(p).toContain('Never use adjectives like "excellent communicator"');
   });
   it('puts projects before experience for career switchers who pick it', () => {
@@ -109,5 +110,56 @@ describe('prompt', () => {
     const md = buildChecklistMD(make({ stack: { Go: 'daily' } }));
     expect(md).toContain('# Resume checklist: Backend / full-stack / platform');
     expect(md).toContain('Go: at least one bullet or project shows it in use');
+  });
+});
+
+describe('playbooks', () => {
+  it('writes at the level that matches role and experience', () => {
+    expect(levelFor(make({ type: 'NG' }))).toBe('entry');
+    expect(levelFor(make({ type: 'SWE', years: '2-5' }))).toBe('mid');
+    expect(levelFor(make({ type: 'SWE', years: '8-12' }))).toBe('senior');
+    expect(levelFor(make({ type: 'EM', years: '12+' }))).toBe('director');
+    expect(buildPrompt(make({ type: 'STF' }))).toContain('Write at this level: Staff / principal');
+  });
+  it('carries the numbers and voice playbooks', () => {
+    const p = buildPrompt(make());
+    expect(p).toContain('# FINDING THE NUMBERS');
+    expect(p).toContain('spearheaded → led');
+    expect(p).toContain('company context');
+  });
+  it('uses the market spelling', () => {
+    expect(buildPrompt(make({ region: 'na' }))).toContain('American English');
+    expect(buildPrompt(make({ region: 'bd' }))).toContain('British English');
+  });
+  it('adds a bullet-length rule only when one is chosen', () => {
+    expect(buildPrompt(make())).not.toContain('Bullet style:');
+    expect(buildPrompt(make({ bullets: 'compact' }))).toContain('Bullet style: Keep each bullet to one line');
+  });
+  it('asks for fit check and decisions in the output', () => {
+    const p = buildPrompt(make());
+    expect(p).toContain('FIT CHECK');
+    expect(p).toContain('DECISIONS');
+  });
+});
+
+describe('split prompt', () => {
+  const s = make({ jd: 'POSTING-MARKER', facts: 'FACTS-MARKER', comm: { mentoring: true } });
+  const [a, b] = splitPrompt(s);
+  it('part 1 ends by telling the AI to wait', () => {
+    expect(a.endsWith(PART1_END)).toBe(true);
+    expect(a).toContain('Got part 1 of 2. Paste part 2.');
+  });
+  it('part 2 holds the posting, the facts and the start instruction', () => {
+    expect(b.startsWith('PART 2 OF 2.')).toBe(true);
+    expect(b).toContain('POSTING-MARKER');
+    expect(b).toContain('FACTS-MARKER');
+    expect(b).toContain('Start now');
+    expect(a).not.toContain('FACTS-MARKER');
+  });
+  it('loses nothing and roughly balances the halves', () => {
+    buildSections(s).forEach(sec => expect(a.includes(sec.text) || b.includes(sec.text), sec.key).toBe(true));
+    const ratio = a.length / (a.length + b.length);
+    expect(ratio).toBeGreaterThan(0.3);
+    expect(ratio).toBeLessThan(0.7);
   });
 });

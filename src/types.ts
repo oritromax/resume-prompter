@@ -51,7 +51,7 @@ export interface StackContent {
 export interface CommItem { id: string; title: string; for: string[]; evidence: string; ask: string }
 
 export type PhotoNorm = 'common' | 'optional' | 'avoid';
-export interface Region { id: string; label: string; photo: PhotoNorm; note: string }
+export interface Region { id: string; label: string; photo: PhotoNorm; note: string; spelling: string; dates: string }
 export interface ColorOption { id: string; label: string; hex?: string; desc: string }
 export interface TypeOption { id: string; label: string; desc?: string; stack?: string }
 export interface LookContent {
@@ -59,8 +59,21 @@ export interface LookContent {
   photo: { id: 'none' | 'photo'; label: string; desc: string }[];
   colors: ColorOption[];
   type: TypeOption[];
+  bullets: { id: string; label: string; desc?: string; rule?: string }[];
   length: Record<'1' | '2', string>;
 }
+
+export type LevelKey = 'entry' | 'mid' | 'senior' | 'staff' | 'manager' | 'director';
+export interface LevelGuide { label: string; scope: string; show: string; summary?: string }
+export interface Playbook {
+  interview: string[];
+  questions: { title: string; items: string[] }[];
+  numbers: string[];
+  voice: { rules: string[]; swaps: [string, string][] };
+  levels: Record<LevelKey, LevelGuide>;
+}
+export interface Example { for: string[]; weak: string; strong: string; why: string }
+export interface Credit { name: string; url: string; license: string; used: string }
 
 export type AiPolicy = 'none' | 'ok' | 'forbid';
 export type Mode = 'interview' | 'direct';
@@ -88,6 +101,10 @@ export interface State {
   photo: 'none' | 'photo' | null;
   color: string;
   font: string;
+  bullets: string;
+  /** Send the prompt as two messages, and which part the copy button sends next. */
+  split: boolean;
+  copied: [boolean, boolean];
   mode: Mode;
   jd: string;
   facts: string;

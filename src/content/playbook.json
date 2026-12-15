@@ -1,0 +1,174 @@
+{
+  "$comment": "Instruction playbooks injected into the prompt. Adapted from mzupan/tech-resume (MIT), Paramchoudhary/ResumeSkills (MIT) and salehabbaas/resume-builder (MIT). Edit freely; no code change needed.",
+  "interview": [
+    "Read everything in MY FACTS first (old resume, LinkedIn export, notes). Pre-fill what you can and only ask about what is missing or vague. Never ask for something my facts already answer.",
+    "If a job posting is given, your first question is: \"Is there anything in this posting you can't honestly claim, so we leave it out instead of stretching it?\"",
+    "Work one job at a time, newest first, 3–6 questions per round. Spend most of the effort on my last 2–3 jobs; compress anything older than ~10 years.",
+    "Tell me I can answer roughly, skip a question, or say \"don't know\".",
+    "Follow the thread. When an answer mentions something bigger than the question (\"we also had to rebuild on-call after that\"), ask about it. Those side stories are often the best bullets.",
+    "Keep my words. Note phrases I use to describe my work and reuse them; my phrasing beats yours.",
+    "For every employer a hiring manager may not recognise, ask for a one-line company context: what it does, plus one size or stage fact (customers, headcount, funding stage).",
+    "A job is ready when it has at least 3 facts with a scale or a result, and at least one before-and-after. Before drafting, tell me which jobs are not ready yet."
+  ],
+  "questions": [
+    {
+      "title": "Impact",
+      "items": [
+        "What changed because this existed? Before vs after on latency, cost, uptime, incidents, deploy frequency, conversion, support tickets or hours saved.",
+        "What was the baseline, and how do you know? (dashboard, postmortem, OKR review, finance report)",
+        "What would have happened if you hadn't done it?"
+      ]
+    },
+    {
+      "title": "Scale",
+      "items": [
+        "How many users, requests per second, records, services or teams depended on it?",
+        "Was it one team, cross-team, or company-wide? How long did it run and what was at stake?"
+      ]
+    },
+    {
+      "title": "Ownership",
+      "items": [
+        "Which part was specifically yours: the idea, the design, the build, the rollout, or getting people to adopt it?",
+        "Did you write the design doc or RFC? Who approved it, and who adopted it?"
+      ]
+    },
+    {
+      "title": "People",
+      "items": [
+        "Who did you mentor, and did anyone get promoted or take on new scope?",
+        "Tell me about a disagreement over direction. What did you argue for, and how was it decided?"
+      ]
+    },
+    {
+      "title": "Technical decisions",
+      "items": [
+        "What alternatives did you reject and why? What did the trade-off cost?",
+        "What was the hardest problem, and what was non-obvious about the fix?"
+      ]
+    },
+    {
+      "title": "Visibility gap (for any line that names a tool or a team but no result)",
+      "items": [
+        "What did you actually produce? What existed after you left that didn't before?",
+        "\"Worked on\", \"assisted with\": what was the finished thing, and which part was yours?"
+      ]
+    },
+    {
+      "title": "If I say \"I just did my job\"",
+      "items": [
+        "What were you the go-to person for?",
+        "What did someone thank you or praise you for?",
+        "What broke less, got cheaper or got faster after you joined?",
+        "If you were convincing a friend to join that team, what would you say about your work there?"
+      ]
+    }
+  ],
+  "numbers": [
+    "Where engineering numbers hide: scale (users, requests/sec, data volume, services, teams), speed (p95/p99 latency, page load, build time), reliability (uptime, incidents, pages per week, time to recover), cost (cloud spend, hours saved; turn a percentage into money per month when I know the bill), delivery (deploy frequency, shipped in N weeks, a deadline met), people (team size, hires, mentees promoted).",
+    "If I was one of many: state my part (\"designed the retry layer for…\"), never the team's total as if it were mine.",
+    "If I had no access to business metrics: count the work itself (services migrated, endpoints built, tests added, tickets closed) or use a technical before-and-after.",
+    "If the numbers are confidential: use percentages, ratios or ranges instead of absolute figures.",
+    "If I don't know an exact figure: ask for an honest range, a minimum (\"100+\"), or a calculation from frequency (5 a week × 50 weeks). Use it only after I confirm it, keep it conservative, and mark approximations with \"~\".",
+    "Non-numeric results count: a passed audit, a customer kept, a standard other teams adopted, a launch date met, an on-call rotation that stopped paging at night.",
+    "About half to three-quarters of bullets should carry a number. A number in every line looks manufactured."
+  ],
+  "voice": {
+    "rules": [
+      "No em dashes or en dashes as punctuation. Use commas, full stops or plain hyphens.",
+      "No tails like \", ensuring…\", \", resulting in…\", \", fostering…\". Make the result its own clause.",
+      "Don't open a bullet with a context clause (\"As part of\", \"In order to\", \"Working with\"). Put the result or the thing built in the first 5–8 words.",
+      "No I, me, my, we or our in bullets or the summary.",
+      "Vary bullet length, roughly 8 to 28 words. Never start three bullets in a row with the same verb.",
+      "No unsupported traits in the summary (results-driven, passionate, detail-oriented). Every sentence states something the bullets below prove. If a sentence would fit any candidate, cut it.",
+      "Read the summary as if I were saying it to a peer. If I wouldn't say it out loud, rewrite it."
+    ],
+    "swaps": [
+      [
+        "spearheaded",
+        "led, started, set up, built"
+      ],
+      [
+        "leveraged",
+        "used (or drop the clause)"
+      ],
+      [
+        "utilized",
+        "used"
+      ],
+      [
+        "streamlined",
+        "say what got faster or shorter, and by how much"
+      ],
+      [
+        "orchestrated (outside Kubernetes)",
+        "ran, coordinated, organised"
+      ],
+      [
+        "enhanced / optimized",
+        "improved X from A to B"
+      ],
+      [
+        "responsible for",
+        "what you actually did"
+      ],
+      [
+        "collaborated with stakeholders",
+        "worked with product and finance on…"
+      ],
+      [
+        "drove impact / drove results",
+        "the result itself"
+      ],
+      [
+        "passionate about",
+        "a fact that shows it"
+      ],
+      [
+        "fast-paced environment",
+        "the actual pace (weekly releases, 4-person team)"
+      ],
+      [
+        "proven track record",
+        "cut it"
+      ],
+      [
+        "cutting-edge / seamless / robust",
+        "the technology's name, or cut it"
+      ]
+    ]
+  },
+  "levels": {
+    "entry": {
+      "label": "Entry level / junior",
+      "scope": "a task or small feature, done with guidance",
+      "show": "what I built, the tools, and one number (users, data size, latency, a benchmark, tests). Projects count as much as internships; the strongest technical item goes first.",
+      "summary": "target role and degree, or skip the summary"
+    },
+    "mid": {
+      "label": "Mid-level",
+      "scope": "a feature or small project owned end to end inside one team",
+      "show": "end-to-end ownership, quality and delivery: what I shipped, how it was tested and run, and what it changed"
+    },
+    "senior": {
+      "label": "Senior",
+      "scope": "a system or major project for the team; turning vague team problems into plans",
+      "show": "the systems I owned, their scale and reliability, the key decision and its result. Mentoring, design docs and incident leadership belong here too."
+    },
+    "staff": {
+      "label": "Staff / principal",
+      "scope": "several teams or a product area; direction nobody assigned; leading without authority",
+      "show": "scope + the decision + the measured outcome + who adopted it (\"Wrote the service-mesh design adopted by 6 teams; cut cross-service p99 by 35%\"). Also standards set, seniors grown, talks or open source. A resume strong only on hands-on work reads as senior, whatever the title. Older roles compress to 1–2 bullets."
+    },
+    "manager": {
+      "label": "Engineering manager",
+      "scope": "a team and the product area it owns",
+      "show": "each role opens with scope (headcount, area, budget if owned), then team outcomes (delivery, reliability, quality), hiring and retention, people growth, process changes with their measured effect, and one or two bullets of technical credibility. Write \"Led the team that shipped X\", not \"Built X\", for team work."
+    },
+    "director": {
+      "label": "Director",
+      "scope": "an org of several teams and their managers",
+      "show": "number of managers and engineers, the business metric the org moved, org design (what I reorganised and why), budget and vendors, partnership with product and executives. Fewer technical details per bullet; name the domain and stack in the summary."
+    }
+  }
+}

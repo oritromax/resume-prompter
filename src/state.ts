@@ -12,12 +12,15 @@ export function initialState(): State {
     stack: {}, custom: {}, paint: 'daily',
     comm: {}, spoken: '',
     userOn: [], userOff: [], showAll: false,
-    photo: null, color: 'none', font: 'none',
+    photo: null, color: 'none', font: 'none', bullets: 'none', split: false, copied: [false, false],
     mode: 'interview', jd: '', facts: '', tab: 'prompt',
   };
 }
 
 export const S: State = initialState();
+
+/** In split mode: the part the user should copy next. */
+export const nextPart = (s: State): 1 | 2 => (s.copied[0] && !s.copied[1] ? 2 : 1);
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
