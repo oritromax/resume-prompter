@@ -43,6 +43,22 @@ or as two: part 1 ends by telling the AI to reply only "Got part 1 of 2. Paste p
 always carries the job posting, the facts and the start instruction, so the AI never begins before it
 has the whole brief.
 
+## SEO and social sharing
+
+`index.html` carries the title, description, canonical URL, Open Graph and Twitter card tags, and
+`WebApplication` structured data, plus a short crawlable summary that the app replaces on load.
+`public/` holds `og-image.png` (1200×630), the app icons, `site.webmanifest`, `robots.txt` and
+`sitemap.xml`. `tests/seo.test.ts` fails if any of these go missing.
+
+The share image and icons are rendered from `scripts/social-card.html`. After editing it:
+
+```bash
+NODE_PATH=$(npm root -g) node scripts/make-social-images.mjs
+```
+
+The site's URL (`https://resume.mentorship.bd/`) is written into `index.html`, `robots.txt`,
+`sitemap.xml` and the tests; change all four if the domain changes.
+
 ## Credits
 
 The playbooks adapt ideas from three MIT-licensed projects:

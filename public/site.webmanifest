@@ -1,0 +1,15 @@
+{
+  "name": "Resume Prompt Builder · Oritro's Mentorship",
+  "short_name": "Resume Prompt",
+  "description": "Build a precise AI prompt for your software engineering resume. Nothing is saved.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F6F5",
+  "theme_color": "#F3F6F5",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200×630). Regenerate with: node scripts/make-social-images.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Fraunces'; font-weight: 100 900; src: url('../src/assets/fonts/fraunces.woff2') format('woff2'); }
+  @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; src: url('../src/assets/fonts/fraunces-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('../src/assets/fonts/inter-tight.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Inter Tight', sans-serif; color: #0D1B1E;
+    background-color: #F3F6F5; background-image: radial-gradient(#C9D9D6 1.4px, transparent 1.6px); background-size: 26px 26px;
+    display: grid; grid-template-columns: 1fr 430px; gap: 48px; padding: 56px 64px;
+  }
+  .l { display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand b { display: block; font: 600 24px 'Fraunces', serif; letter-spacing: -.01em; }
+  .brand i { display: block; font: 600 13px ui-monospace, monospace; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: #0D7A6F; margin-top: 3px; }
+  h1 { margin-top: auto; font: 600 64px/1.02 'Fraunces', serif; letter-spacing: -.03em; font-variation-settings: 'opsz' 144; }
+  h1 span { display: block; font-style: italic; font-weight: 400; color: #0D7A6F; }
+  p { margin-top: 22px; font-size: 23px; line-height: 1.4; color: #4A5B5E; max-width: 560px; }
+  .chips { display: flex; gap: 10px; margin-top: 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: #fff; border: 1.5px solid #D5E3E0; font-size: 18px; font-weight: 600; }
+  .chip::before { content: ''; width: 9px; height: 9px; border-radius: 100px; background: #0D7A6F; }
+  .card { align-self: center; background: #0D1B1E; border-radius: 16px; padding: 26px 28px; box-shadow: 0 30px 60px -24px rgba(13,27,30,.55); font: 16.5px/1.6 ui-monospace, 'DejaVu Sans Mono', monospace; color: #B9CCC8; transform: rotate(1.5deg); }
+  .card .h { color: #fff; font-weight: 700; }
+  .card .h b { color: #12998B; }
+  .card .k { color: #7FD3C6; }
+  .card .f { color: #FFC879; }
+  .card .gap { height: 12px; }
+  .bar { display: flex; gap: 7px; margin-bottom: 16px; }
+  .bar i { width: 11px; height: 11px; border-radius: 100px; background: #2E4448; }
+</style>
+</head>
+<body>
+  <div class="l">
+    <div class="brand"><img src="../public/favicon.svg" alt=""><div><b>Oritro's Mentorship</b><i>Resume Prompt Builder</i></div></div>
+    <h1>Don't ask AI to write your resume.<span>Brief it properly.</span></h1>
+    <p>Answer a few questions. Get a prompt that makes any AI interview you, then write your engineering resume from real facts.</p>
+    <div class="chips"><span class="chip">Free</span><span class="chip">Nothing saved</span><span class="chip">Any AI</span></div>
+  </div>
+  <div class="card">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="h"><b>#</b> HOW WE WILL WORK</div>
+    <div>Do not write the resume yet.</div>
+    <div>Interview me first, one job</div>
+    <div>at a time, 3–6 questions.</div>
+    <div class="gap"></div>
+    <div class="h"><b>#</b> QUALITY BAR</div>
+    <div>- verb + what changed +</div>
+    <div>&nbsp;&nbsp;scale + <span class="k">a result</span></div>
+    <div>- every skill backed by a bullet</div>
+    <div class="gap"></div>
+    <div class="h"><b>#</b> MY FACTS</div>
+    <div class="f">[PASTE YOUR RESUME OR NOTES]</div>
+  </div>
+</body>
+</html>

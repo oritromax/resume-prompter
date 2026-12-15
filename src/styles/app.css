@@ -425,7 +425,7 @@ pre.prompt {
   box-shadow: var(--shadow-3); scrollbar-color: #2E4448 transparent;
 }
 .ph1 { color: #fff; font-weight: 700; display: inline-block; margin-top: 4px; }
-.ph1::first-letter { color: var(--accent-2); }
+.ph1 b { color: var(--accent-2); }
 .ph2 { color: var(--tint); font-weight: 700; }
 .pk { color: #7FD3C6; }
 .pf { color: #FFC879; background: rgba(255, 200, 121, .1); border-radius: 3px; }
