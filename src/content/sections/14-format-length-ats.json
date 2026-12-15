@@ -1,0 +1,201 @@
+{
+  "id": 14,
+  "title": "Format, length & ATS",
+  "blurb": "Mechanics. Almost every claim here is practitioner guidance; the two reliable facts are that parsing is field-filling for a human (not a gate) and that text must be selectable.",
+  "variants": [
+    {
+      "id": 136,
+      "kind": "length",
+      "title": "One page (under ~8–10 years)",
+      "fits": [
+        "NG",
+        "CS",
+        "SWE"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "1 page",
+      "why": "TIH insists on one page. Less is more: a few strong achievements beat many average ones.",
+      "watch": "Contradicted by the ResumeGo study for experienced roles.",
+      "managedBy": "length"
+    },
+    {
+      "id": 137,
+      "kind": "length",
+      "title": "Two pages (beyond ~8–10 years)",
+      "fits": [
+        "STF",
+        "EM",
+        "ENT",
+        "SWE"
+      ],
+      "grade": "B",
+      "sources": [
+        "S10"
+      ],
+      "sample": "2 pages, and the second page at least ~85% full",
+      "why": "ResumeGo's simulation: recruiters picked two-page resumes 2.3× as often, with a preference at every level (1.4× entry, 2.6× mid).",
+      "watch": "A page and a half is worse than either. Study run by a resume-writing service in 2018.",
+      "managedBy": "length"
+    },
+    {
+      "id": 138,
+      "kind": "spec",
+      "title": "Single column, extractable text PDF",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2",
+        "S18"
+      ],
+      "sample": "One column. No text boxes, tables, icons, photos. Text must select and paste cleanly.",
+      "why": "TIH: ATS tools improve on standard formats; the more commonplace the layout, the better. A failed parse is entered by hand by a recruiter, but titles and dates may land in the wrong field and miss searches.",
+      "watch": "Test with copy-paste into a plain text file."
+    },
+    {
+      "id": 139,
+      "kind": "spec",
+      "title": "Fonts",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Arial, Calibri or Garamond, 10 pt minimum (TIH). A bundled static sans (e.g. Inter Tight) also extracts cleanly if you verify it.",
+      "why": "Safe fonts reduce conversion surprises. The property that matters is clean text extraction, not the name of the font.",
+      "watch": "Never letter-space uppercase headings; extraction splits the glyphs."
+    },
+    {
+      "id": 140,
+      "kind": "spec",
+      "title": "Standard headings, no symbols",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2",
+        "S16"
+      ],
+      "sample": "Experience · Skills · Projects · Education · Certifications",
+      "why": "Parsers map titles to fields; unfamiliar headings can drop whole blocks into 'Other'.",
+      "watch": "No 'My Journey', no emoji or icons in headings."
+    },
+    {
+      "id": 141,
+      "kind": "spec",
+      "title": "No header/footer fields",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Contact details in the page body; narrow margins (0.5 in) instead.",
+      "why": "TIH: header/footer content may not be parsed.",
+      "watch": "Page numbers in the body only if needed."
+    },
+    {
+      "id": 142,
+      "kind": "spec",
+      "title": "Single date format",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S2"
+      ],
+      "sample": "MM/YYYY or Mon YYYY — pick one.",
+      "why": "Consistent dates parse and read cleanly.",
+      "watch": "Don't mix 'Jan 2024' with '01/2024'."
+    },
+    {
+      "id": 143,
+      "kind": "spec",
+      "title": "Mirror the JD",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S2",
+        "S23"
+      ],
+      "sample": "Pull the top 5 hard skills and the exact title; place them in the first ~50 words.",
+      "why": "Title and early-document keywords carry the most weight in the vendor data carried forward; hiring managers also scan for their JD terms first.",
+      "watch": "Don't keyword-stuff; a human reads it next."
+    },
+    {
+      "id": 144,
+      "kind": "spec",
+      "title": "Role-family baseline (3–5 JDs)",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Paste 3–5 postings for the role family into a text file; run a word-frequency tool; keep the shared terms you really have.",
+      "why": "TIH's own workflow for generalising a resume per role type.",
+      "watch": "That's what this handbook's post-type tags emulate."
+    },
+    {
+      "id": 145,
+      "kind": "info",
+      "title": "ATS myths",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S18",
+        "S1"
+      ],
+      "sample": "'Keyword score under 70% = auto-reject' is mostly false.",
+      "why": "Match ranking prioritises reading order; knockout questions are the main automatic rejection; parsing fills fields for a human to review.",
+      "watch": "Recruiter queries still use keywords; 62% report application volume is up, so your order in the queue matters."
+    },
+    {
+      "id": 146,
+      "kind": "info",
+      "title": "Section order by post type",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S2",
+        "S12",
+        "S13"
+      ],
+      "sample": "AI/SWE: Summary → Skills → Experience → Projects → Education\nNG/CS: Education or Projects first\nEM: Summary → Experience → Skills → Education\nSTF: Summary → Experience → Projects/Talks → Skills",
+      "why": "Order by relevance, then recency. Each archetype's strongest evidence goes first.",
+      "watch": "Change order for one application at a time; the rest stays consistent."
+    },
+    {
+      "id": 147,
+      "kind": "spec",
+      "title": "Cover note policy",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S2",
+        "S23"
+      ],
+      "sample": "Email body or short letter; 450–550 words; one case with a failed first attempt; ends with the first thing you'd do.",
+      "why": "Carried from your resume-writing skill. TIH says the letter should complement, not duplicate, the resume.",
+      "watch": "If the posting has an AI-use clause, the letter is yours alone."
+    }
+  ]
+}

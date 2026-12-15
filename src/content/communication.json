@@ -1,0 +1,158 @@
+{
+  "$comment": "Communication and collaboration signals. Each one turns into an instruction to SHOW the skill through evidence, never to claim it as an adjective.",
+  "items": [
+    {
+      "id": "design-docs",
+      "title": "Writing design docs, RFCs or ADRs",
+      "for": [
+        "STF",
+        "SWE",
+        "EM",
+        "AI",
+        "ENT"
+      ],
+      "evidence": "Wrote the RFC for moving billing to an event queue; reviewed by 3 teams, adopted as the reference design.",
+      "ask": "Which docs did you write, who read or approved them, and what got built because of them?"
+    },
+    {
+      "id": "docs",
+      "title": "Documentation, runbooks and onboarding guides",
+      "for": [
+        "SWE",
+        "FDE",
+        "ENT",
+        "NG",
+        "CS"
+      ],
+      "evidence": "Wrote the on-call runbook for the payments service; cut new-hire time to first deploy from 2 weeks to 3 days.",
+      "ask": "What did you document, who used it, and what got faster or less error-prone?"
+    },
+    {
+      "id": "cross-team",
+      "title": "Working across teams",
+      "for": [
+        "STF",
+        "SWE",
+        "EM",
+        "ENT",
+        "FDE"
+      ],
+      "evidence": "Coordinated the auth migration across 4 product teams; shipped with zero login incidents.",
+      "ask": "Which teams, what did you have to align on, and how did it end?"
+    },
+    {
+      "id": "product",
+      "title": "Partnering with product, design or business",
+      "for": [
+        "SWE",
+        "SUP",
+        "AI",
+        "FDE",
+        "EM"
+      ],
+      "evidence": "Worked with the PM to cut scope to a 2-week MVP; validated with 40 pilot users before the full build.",
+      "ask": "Which non-engineers did you work with, what trade-off did you make together, and what was the result?"
+    },
+    {
+      "id": "mentoring",
+      "title": "Mentoring and growing other engineers",
+      "for": [
+        "STF",
+        "EM",
+        "SWE"
+      ],
+      "evidence": "Mentored 3 junior engineers; two were promoted within a year.",
+      "ask": "How many people, for how long, and what changed for them?"
+    },
+    {
+      "id": "review",
+      "title": "Code review and engineering standards",
+      "for": [
+        "STF",
+        "SWE",
+        "ENT"
+      ],
+      "evidence": "Introduced a review checklist and lint rules for the mobile repo; production crash rate fell 30%.",
+      "ask": "What standard did you set or raise, and what measurably improved?"
+    },
+    {
+      "id": "incidents",
+      "title": "Leading incidents and on-call",
+      "for": [
+        "SWE",
+        "STF",
+        "ENT"
+      ],
+      "evidence": "Incident commander for a 2-hour checkout outage; ran the blameless postmortem and shipped 5 fixes.",
+      "ask": "What broke, what was your role, how fast was it resolved, and what changed after?"
+    },
+    {
+      "id": "present",
+      "title": "Presenting: demos, tech talks, brown-bags",
+      "for": [
+        "STF",
+        "EM",
+        "AI",
+        "FDE"
+      ],
+      "evidence": "Gave an internal talk on evals for LLM features to 60 engineers; 3 teams adopted the harness.",
+      "ask": "What did you present, to whom and how many, and what happened as a result?"
+    },
+    {
+      "id": "customer",
+      "title": "Working directly with customers or clients",
+      "for": [
+        "FDE",
+        "SUP",
+        "AI"
+      ],
+      "evidence": "Ran weekly calls with 5 enterprise customers during rollout; turned their feedback into 12 shipped fixes.",
+      "ask": "Which customers (anonymised is fine), what did you own in the relationship, and what came of it?"
+    },
+    {
+      "id": "hiring",
+      "title": "Hiring and interviewing",
+      "for": [
+        "EM",
+        "STF"
+      ],
+      "evidence": "Designed the backend interview loop; ran 40+ interviews and helped hire 6 engineers.",
+      "ask": "How many interviews, did you design any part of the process, and how many hires?"
+    },
+    {
+      "id": "async",
+      "title": "Remote and async work across time zones",
+      "for": [
+        "SWE",
+        "SUP",
+        "FDE",
+        "AI"
+      ],
+      "evidence": "Shipped with a team spread across Dhaka, Berlin and Toronto; ran async weekly demos and written decision logs.",
+      "ask": "Where was the team, how many time zones, and how did you keep work moving?"
+    },
+    {
+      "id": "ownership",
+      "title": "Owning ambiguous problems end to end",
+      "for": [
+        "SUP",
+        "STF",
+        "SWE",
+        "AI"
+      ],
+      "evidence": "Took a vague 'search is slow' complaint, found the root cause in indexing, and owned the fix to launch.",
+      "ask": "What was unclear at the start, what did you decide, and what shipped?"
+    },
+    {
+      "id": "tradeoffs",
+      "title": "Pushing back and negotiating trade-offs",
+      "for": [
+        "STF",
+        "EM",
+        "SWE"
+      ],
+      "evidence": "Argued for delaying launch 1 week to add rate limiting; prevented an abuse spike that hit a competitor.",
+      "ask": "What did you disagree with, how did you make the case, and what happened?"
+    }
+  ]
+}

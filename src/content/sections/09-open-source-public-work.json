@@ -1,0 +1,122 @@
+{
+  "id": 9,
+  "title": "Open source & public work",
+  "blurb": "Open source is one of the few things on a resume a recruiter can verify in under a minute. That is more valuable, not less, when everything else can be generated.",
+  "variants": [
+    {
+      "id": 93,
+      "kind": "spec",
+      "title": "Contribution entry (project · role · change · status · link)",
+      "fits": [
+        "SWE",
+        "STF",
+        "AI",
+        "NG"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "Chronofold (Python date/time library) — contributor. Rewrote the timezone-parsing module; merged, released in v3.2. github.com/…/pull/812",
+      "why": "Answers five questions in 2–3 lines. 'Merged' and 'released' mean someone else approved it.",
+      "watch": "Vague 'contributed to various open source projects' gives the reader nothing to check."
+    },
+    {
+      "id": 94,
+      "kind": "spec",
+      "title": "Maintainer entry",
+      "fits": [
+        "STF",
+        "SWE",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "Maintainer — 3 releases, 14 contributors, used by 120 downstream repos.",
+      "why": "Reviewer and maintainer are read precisely by people who do OSS.",
+      "watch": "Don't call yourself 'core contributor' with two merged commits."
+    },
+    {
+      "id": 95,
+      "kind": "spec",
+      "title": "Non-code contribution",
+      "fits": [
+        "CS",
+        "SWE",
+        "NG"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "Rewrote the installation guide for Chronofold; replaced 3 outdated pages and cut repeat questions in the issue tracker.",
+      "why": "Docs, translation, triage and design count when structured like code.",
+      "watch": "Same five-question structure."
+    },
+    {
+      "id": 96,
+      "kind": "spec",
+      "title": "Writing / talks entry",
+      "fits": [
+        "STF",
+        "EM",
+        "AI"
+      ],
+      "grade": "J",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Talk: 'Eval harnesses for agent-written PRs' — [Conference], 2026, 300 attendees. Slides: …",
+      "why": "Public artefacts verify depth and communication.",
+      "watch": "Link only if the slides or video are live."
+    },
+    {
+      "id": 97,
+      "kind": "spec",
+      "title": "Mentorship / community",
+      "fits": [
+        "EM",
+        "STF"
+      ],
+      "grade": "J",
+      "sources": [
+        "S13"
+      ],
+      "sample": "Mentor, [Program] — 6 mentees, 3 hired into engineering roles.",
+      "why": "Evidence of developing people outside your day job.",
+      "watch": "Don't let the mentoring line outweigh your engineering work."
+    },
+    {
+      "id": 98,
+      "kind": "spec",
+      "title": "Where it goes (rule)",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "Pick one place: under the job if the work happened at work; under Projects if it's personal; not both.",
+      "why": "Duplicating a contribution looks like padding.",
+      "watch": "A separate section only makes sense when OSS is a major part of the story."
+    },
+    {
+      "id": 99,
+      "kind": "avoid",
+      "title": "What to leave off",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "AVOID  Single typo fix; 'Starred 200 repos'; forks you never changed.",
+      "why": "A recruiter who opens a one-character change wonders what else is padded.",
+      "watch": "Typo fixes are fine as a first contribution, just not as a resume line."
+    }
+  ]
+}

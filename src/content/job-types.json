@@ -1,0 +1,52 @@
+[
+  {
+    "id": "AI",
+    "name": "AI / LLM engineer",
+    "desc": "Integrating LLMs into products: RAG, agents, evals"
+  },
+  {
+    "id": "ML",
+    "name": "ML / MLOps / applied science",
+    "desc": "Training, serving, research-adjacent"
+  },
+  {
+    "id": "SWE",
+    "name": "Backend / full-stack / platform",
+    "desc": "General software engineering, AI-adjacent or not"
+  },
+  {
+    "id": "STF",
+    "name": "Staff / principal IC",
+    "desc": "Cross-team scope, architecture, influence"
+  },
+  {
+    "id": "EM",
+    "name": "Engineering manager / director",
+    "desc": "People, delivery, org design"
+  },
+  {
+    "id": "NG",
+    "name": "New grad / junior",
+    "desc": "Under ~2 years of experience"
+  },
+  {
+    "id": "CS",
+    "name": "Career switcher / self-taught",
+    "desc": "Non-linear path into engineering"
+  },
+  {
+    "id": "SUP",
+    "name": "Startup / founding engineer",
+    "desc": "0→1, breadth, ownership"
+  },
+  {
+    "id": "FDE",
+    "name": "Customer-facing / FDE / solutions",
+    "desc": "Integrations, deployments, stakeholders"
+  },
+  {
+    "id": "ENT",
+    "name": "Enterprise / regulated / big tech",
+    "desc": "Compliance, scale, structured loops"
+  }
+]

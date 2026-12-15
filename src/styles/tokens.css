@@ -1,0 +1,42 @@
+/* Same tokens as mentorship.bd, so the builder reads as part of the program. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/fraunces.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/fraunces-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('../assets/fonts/inter-tight.woff2') format('woff2'); }
+
+:root {
+  --canvas: #F3F6F5;
+  --surface: #FFFFFF;
+  --surface-2: #E8F0EE;
+  --surface-3: #F6FAF9;
+  --line: #D5E3E0;
+  --line-2: #B9CFCB;
+  --ink: #0D1B1E;
+  --muted: #4A5B5E;
+  --faint: #7C8E91;
+  --accent: #0D7A6F;
+  --accent-ink: #0A5A52;
+  --accent-2: #12998B;
+  --tint: #BFE0DA;
+  --tint-2: #DDEFEB;
+  --bad: #9A3B2E;
+  --bad-tint: #FBEFEC;
+  --bad-line: #E3C3BD;
+  --want: #B26B00;
+  --want-tint: #FFF4E0;
+  --code: #0D1B1E;
+  --code-tx: #E4F2EF;
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --mono: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --r: 6px;
+  --r-lg: 10px;
+  --shadow-1: 0 1px 0 rgba(13, 27, 30, .04), 0 1px 2px rgba(13, 27, 30, .05);
+  --shadow-2: 0 1px 0 rgba(13, 27, 30, .04), 0 6px 18px -6px rgba(13, 27, 30, .14);
+  --shadow-3: 0 2px 0 rgba(13, 27, 30, .03), 0 18px 40px -14px rgba(13, 27, 30, .22);
+  --ring: 0 0 0 3px var(--tint);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --top-h: 64px;
+}

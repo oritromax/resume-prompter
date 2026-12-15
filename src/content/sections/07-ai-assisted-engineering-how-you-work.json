@@ -1,0 +1,174 @@
+{
+  "id": 7,
+  "title": "AI-assisted engineering: how you work",
+  "blurb": "The question hiring managers are now asking is not 'do you use AI' but 'can you code without it, and do you understand what it generated'. These variants cover how (and whether) to put AI-assisted work on the page.",
+  "variants": [
+    {
+      "id": 72,
+      "kind": "spec",
+      "title": "Velocity with guardrail bullet",
+      "fits": [
+        "SWE",
+        "SUP",
+        "AI"
+      ],
+      "grade": "C",
+      "sources": [
+        "S22",
+        "S19"
+      ],
+      "sample": "Used Claude Code for boilerplate and test scaffolding; wrote the spec and review checklist; shipped the billing refactor in 3 weeks vs a 6-week estimate, with no post-release defects.",
+      "why": "Positions AI as a multiplier under your control. Includes what you kept for yourself (spec, review).",
+      "watch": "Unsourced percentages in vendor examples ('+25% velocity') are illustrations; give your own measured number or none."
+    },
+    {
+      "id": 73,
+      "kind": "spec",
+      "title": "Verification-first bullet",
+      "fits": [
+        "AI",
+        "SWE",
+        "STF",
+        "ENT"
+      ],
+      "grade": "C",
+      "sources": [
+        "S6"
+      ],
+      "sample": "Built the CI eval harness that gates agent-authored PRs: 600 regression cases, merge blocked on any new failure.",
+      "why": "Speaks directly to the trust gap. Stack Overflow 2026 respondents trust AI most when they can verify it.",
+      "watch": "Make sure the harness exists; this bullet cannot be embellished."
+    },
+    {
+      "id": 74,
+      "kind": "spec",
+      "title": "Legacy-comprehension angle",
+      "fits": [
+        "SWE",
+        "ENT"
+      ],
+      "grade": "C",
+      "sources": [
+        "S22"
+      ],
+      "sample": "Used LLM-assisted code search to map a 400k-line legacy billing service; shipped the first test coverage and a safe strangler seam in 6 weeks.",
+      "why": "Debugging and legacy comprehension are the use-cases hiring managers read as skill, not crutch.",
+      "watch": "Evidence is vendor opinion; don't over-index."
+    },
+    {
+      "id": 75,
+      "kind": "spec",
+      "title": "Team enablement",
+      "fits": [
+        "EM",
+        "STF"
+      ],
+      "grade": "J",
+      "sources": [
+        "S19"
+      ],
+      "sample": "Rolled out AI coding tools to 22 engineers with an approved-use policy, data-handling rules and a quarterly review; PR cycle time −18%, escaped defects flat.",
+      "why": "Management and staff audiences care about governance and outcomes, not tool name-dropping.",
+      "watch": "State 'escaped defects flat' only if you measured."
+    },
+    {
+      "id": 76,
+      "kind": "spec",
+      "title": "Agent-workflow builder",
+      "fits": [
+        "AI",
+        "SUP",
+        "FDE"
+      ],
+      "grade": "J",
+      "sources": [
+        "S6"
+      ],
+      "sample": "Built an internal agent that triages inbound bugs, drafts fixes as PRs, and routes failing evals to humans; 40% of low-severity tickets now close without an engineer touching them.",
+      "why": "Shows you build with and for agents, not just consume them.",
+      "watch": "'Close without an engineer touching' invites a safety question. Be ready."
+    },
+    {
+      "id": 77,
+      "kind": "spec",
+      "title": "Project disclosure line",
+      "fits": [
+        "NG",
+        "CS",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S20"
+      ],
+      "sample": "Built with Claude Code: I wrote the data model, tests and deployment; agents scaffolded UI.",
+      "why": "Pre-empts the 'vibe-coded portfolio' suspicion with a plain statement.",
+      "watch": "Only if your history backs it (commits that show steering and rejecting). See Section 8, 'Repo hygiene'."
+    },
+    {
+      "id": 78,
+      "kind": "avoid",
+      "title": "Don't list as equals",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S19"
+      ],
+      "sample": "AVOID  Skills: Python, Java, GitHub Copilot, Cursor, React",
+      "why": "Flattens a workflow tool into a fake technical skill; the vendor guides agree reviewers notice.",
+      "watch": "See Section 4, 'AI dev-tools line', for the alternative."
+    },
+    {
+      "id": 79,
+      "kind": "spec",
+      "title": "Say nothing about AI use",
+      "fits": [
+        "ENT",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S19"
+      ],
+      "sample": "(No AI-assisted section; expertise visible through system work.)",
+      "why": "In regulated companies some restrict AI on client code, and tools-fluency can prompt compliance questions. Silence is a legitimate choice.",
+      "watch": "If the JD mentions AI fluency, silence reads as outdated.",
+      "preselect": false
+    },
+    {
+      "id": 80,
+      "kind": "spec",
+      "title": "Regulated-environment line",
+      "fits": [
+        "ENT"
+      ],
+      "grade": "J",
+      "sources": [
+        "S19"
+      ],
+      "sample": "AI use limited to approved tooling; no customer data in prompts; reviewed against internal data-handling policy.",
+      "why": "Compliance awareness is what regulated employers are actually checking for.",
+      "watch": "If you never worked under such a policy, don't write this."
+    },
+    {
+      "id": 81,
+      "kind": "prep",
+      "title": "Interview-ready fluency (AI-allowed loops)",
+      "fits": [
+        "SWE",
+        "AI",
+        "STF"
+      ],
+      "grade": "B",
+      "sources": [
+        "S7",
+        "S8"
+      ],
+      "sample": "Practiced working with agents under time pressure; can explain what the tool generated and why I'd reject it.",
+      "why": "Canva expects candidates to use Copilot, Cursor or Claude in its screens; Datadog, Jane Street (trial) and others run AI-assisted rounds, while Amazon, Anthropic, Microsoft and LinkedIn say no AI unless permitted. The skill being tested is critique, not prompting.",
+      "watch": "This line belongs in your interview prep, not on the resume. Included so you can decide to delete it."
+    }
+  ]
+}

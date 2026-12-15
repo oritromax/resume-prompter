@@ -1,0 +1,142 @@
+{
+  "$comment": "Selection rules. Variant ids refer to the 'id' fields in sections/*.json.",
+  "singleChoiceSections": [
+    1,
+    3
+  ],
+  "includeAllUniversalSections": [
+    2,
+    4,
+    5,
+    8,
+    9,
+    11,
+    13,
+    14
+  ],
+  "mutuallyExclusive": [
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      102
+    ],
+    [
+      100,
+      101,
+      108
+    ],
+    [
+      107,
+      108
+    ],
+    [
+      33,
+      34,
+      43
+    ],
+    [
+      15,
+      16
+    ],
+    [
+      131,
+      132,
+      133
+    ],
+    [
+      79,
+      72
+    ],
+    [
+      79,
+      73
+    ],
+    [
+      79,
+      74
+    ],
+    [
+      79,
+      75
+    ],
+    [
+      79,
+      76
+    ],
+    [
+      79,
+      36
+    ],
+    [
+      119,
+      120
+    ]
+  ],
+  "aiPolicyVariant": {
+    "none": 131,
+    "ok": 132,
+    "forbid": 133
+  },
+  "situationVariants": {
+    "switch": [
+      117,
+      118
+    ],
+    "gap": [
+      121
+    ],
+    "layoff": [
+      122
+    ],
+    "short": [
+      124
+    ],
+    "contract": [
+      123
+    ],
+    "rtw": [
+      125
+    ],
+    "ic2em": [
+      119
+    ],
+    "em2ic": [
+      120
+    ]
+  },
+  "sectionOrder": {
+    "base": [
+      "header",
+      "summary",
+      "skills",
+      "experience",
+      "projects",
+      "oss",
+      "education",
+      "certs"
+    ],
+    "EM": [
+      "header",
+      "summary",
+      "experience",
+      "skills",
+      "education",
+      "certs",
+      "oss",
+      "projects"
+    ],
+    "STF": [
+      "header",
+      "summary",
+      "experience",
+      "projects",
+      "oss",
+      "skills",
+      "education",
+      "certs"
+    ]
+  }
+}

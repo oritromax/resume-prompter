@@ -1,0 +1,169 @@
+{
+  "regions": [
+    {
+      "id": "bd",
+      "label": "Bangladesh (local companies)",
+      "photo": "common",
+      "note": "Many local employers still expect a small professional photo.",
+      "spelling": "British English (colour, organisation)",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "remote",
+      "label": "Remote, for international companies",
+      "photo": "avoid",
+      "note": "Most US/EU-headquartered companies prefer no photo.",
+      "spelling": "American English unless the posting uses British spelling",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "na",
+      "label": "United States or Canada",
+      "photo": "avoid",
+      "note": "Photos are discouraged; many recruiters drop resumes with one to avoid bias claims.",
+      "spelling": "American English (color, organization)",
+      "dates": "Mon YYYY, e.g. Jan 2024. Never add \"References available upon request\"; it reads as outdated."
+    },
+    {
+      "id": "uk",
+      "label": "UK or Ireland",
+      "photo": "avoid",
+      "note": "Photos are not expected and can count against you.",
+      "spelling": "British English (colour, organisation)",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "eu",
+      "label": "Continental Europe",
+      "photo": "optional",
+      "note": "Common in Germany, Austria and Switzerland; fading at international tech companies.",
+      "spelling": "Match the posting's spelling; British English if unsure",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "gulf",
+      "label": "Middle East / Gulf",
+      "photo": "common",
+      "note": "A professional photo is common and often expected.",
+      "spelling": "British English is most common; match the posting",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "apac",
+      "label": "Asia-Pacific (Singapore, Japan, Malaysia…)",
+      "photo": "optional",
+      "note": "Varies by country; Japan expects one, Singapore and Australia mostly do not.",
+      "spelling": "Match the posting's spelling",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    },
+    {
+      "id": "mixed",
+      "label": "A mix of the above",
+      "photo": "avoid",
+      "note": "Keep a no-photo version as your default; add a photo only where the posting asks.",
+      "spelling": "Match each posting's spelling; default to American English",
+      "dates": "Mon YYYY, e.g. Jan 2024"
+    }
+  ],
+  "photo": [
+    {
+      "id": "none",
+      "label": "No photo",
+      "desc": "Safest default for engineering roles. Keeps the parser happy and removes bias risk."
+    },
+    {
+      "id": "photo",
+      "label": "Include a photo",
+      "desc": "Small, professional headshot, plain background, top corner. Only where the market expects it."
+    }
+  ],
+  "colors": [
+    {
+      "id": "none",
+      "label": "No design instructions",
+      "desc": "The prompt says nothing about colour. You style it yourself."
+    },
+    {
+      "id": "ink",
+      "label": "Ink",
+      "hex": "#1A1A1A",
+      "desc": "Pure black and grey. Can't go wrong."
+    },
+    {
+      "id": "teal",
+      "label": "Teal",
+      "hex": "#0D7A6F",
+      "desc": "Calm and modern."
+    },
+    {
+      "id": "navy",
+      "label": "Navy",
+      "hex": "#1F3A5F",
+      "desc": "Classic, corporate-safe."
+    },
+    {
+      "id": "forest",
+      "label": "Forest",
+      "hex": "#2F5D3A",
+      "desc": "Quiet and grounded."
+    },
+    {
+      "id": "burgundy",
+      "label": "Burgundy",
+      "hex": "#7A2E3A",
+      "desc": "Warm, a little bolder."
+    },
+    {
+      "id": "slate",
+      "label": "Slate",
+      "hex": "#3D4F63",
+      "desc": "Cool blue-grey, very understated."
+    },
+    {
+      "id": "plum",
+      "label": "Plum",
+      "hex": "#5B3A6E",
+      "desc": "Distinctive without shouting."
+    }
+  ],
+  "type": [
+    {
+      "id": "none",
+      "label": "No preference"
+    },
+    {
+      "id": "sans",
+      "label": "Clean sans-serif",
+      "desc": "Calibri, Arial, Helvetica or Inter. Crisp on screen.",
+      "stack": "Calibri, Arial, Helvetica or Inter"
+    },
+    {
+      "id": "serif",
+      "label": "Classic serif",
+      "desc": "Georgia, Cambria or Charter. Reads well in print.",
+      "stack": "Georgia, Cambria or Charter"
+    }
+  ],
+  "length": {
+    "1": "One page. Use narrow margins (0.5–0.75 in) before shrinking type; 10 pt minimum.",
+    "2": "Two pages. Page two at least ~85% full; every line must earn its place."
+  },
+  "bullets": [
+    {
+      "id": "none",
+      "label": "No preference"
+    },
+    {
+      "id": "compact",
+      "label": "Compact",
+      "desc": "One line per bullet. Tighter, more bullets fit.",
+      "rule": "Keep each bullet to one line (roughly 12–20 words) while still implying what, how and result."
+    },
+    {
+      "id": "detailed",
+      "label": "Detailed",
+      "desc": "Up to two lines: what, how, effect and why it mattered.",
+      "rule": "Bullets may run up to two lines and should carry what I did, how, the immediate effect and why it mattered to users or the business, written as natural prose, never as labelled clauses."
+    }
+  ]
+}

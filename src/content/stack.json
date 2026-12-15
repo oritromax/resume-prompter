@@ -1,0 +1,837 @@
+{
+  "$comment": "Tech the user can mark. 'for' lists the job types this item is common for; those float to the top and get a 'common' badge.",
+  "levels": [
+    {
+      "id": "daily",
+      "label": "Use daily",
+      "short": "Daily",
+      "hint": "You could defend it in a deep technical interview today."
+    },
+    {
+      "id": "used",
+      "label": "Have used",
+      "short": "Used",
+      "hint": "Shipped real work with it, but not your main tool."
+    },
+    {
+      "id": "want",
+      "label": "Want to work with",
+      "short": "Want",
+      "hint": "Where you want to go next. Shapes emphasis; never listed as a skill."
+    }
+  ],
+  "groups": [
+    {
+      "id": "languages",
+      "step": "stack",
+      "title": "Programming languages",
+      "items": [
+        {
+          "name": "Python",
+          "for": [
+            "AI",
+            "ML",
+            "SWE",
+            "NG",
+            "CS",
+            "SUP",
+            "FDE"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "for": [
+            "SWE",
+            "SUP",
+            "FDE",
+            "NG",
+            "CS",
+            "AI"
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "for": [
+            "SWE",
+            "SUP",
+            "FDE",
+            "NG",
+            "CS"
+          ]
+        },
+        {
+          "name": "Go",
+          "for": [
+            "SWE",
+            "STF",
+            "SUP",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Java",
+          "for": [
+            "SWE",
+            "ENT",
+            "STF",
+            "NG"
+          ]
+        },
+        {
+          "name": "Kotlin",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "C#",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Rust",
+          "for": [
+            "SWE",
+            "STF"
+          ]
+        },
+        {
+          "name": "C++",
+          "for": [
+            "ML",
+            "STF",
+            "ENT"
+          ]
+        },
+        {
+          "name": "C"
+        },
+        {
+          "name": "PHP",
+          "for": [
+            "SWE",
+            "CS"
+          ]
+        },
+        {
+          "name": "Ruby",
+          "for": [
+            "SUP",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Swift"
+        },
+        {
+          "name": "Dart"
+        },
+        {
+          "name": "Scala",
+          "for": [
+            "ML",
+            "ENT"
+          ]
+        },
+        {
+          "name": "SQL",
+          "for": [
+            "SWE",
+            "ML",
+            "AI",
+            "NG",
+            "CS",
+            "FDE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Bash / shell",
+          "for": [
+            "SWE",
+            "STF",
+            "ML"
+          ]
+        },
+        {
+          "name": "R",
+          "for": [
+            "ML"
+          ]
+        },
+        {
+          "name": "Elixir"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "step": "stack",
+      "title": "Cloud & platforms",
+      "items": [
+        {
+          "name": "AWS",
+          "for": [
+            "SWE",
+            "STF",
+            "ENT",
+            "SUP",
+            "AI",
+            "ML",
+            "FDE"
+          ]
+        },
+        {
+          "name": "Google Cloud",
+          "for": [
+            "ML",
+            "AI",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Azure",
+          "for": [
+            "ENT",
+            "FDE"
+          ]
+        },
+        {
+          "name": "Cloudflare",
+          "for": [
+            "SUP",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Vercel",
+          "for": [
+            "SUP",
+            "CS",
+            "NG"
+          ]
+        },
+        {
+          "name": "Firebase",
+          "for": [
+            "NG",
+            "CS",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Supabase",
+          "for": [
+            "SUP",
+            "CS"
+          ]
+        },
+        {
+          "name": "DigitalOcean"
+        },
+        {
+          "name": "Linux",
+          "for": [
+            "SWE",
+            "STF",
+            "ML"
+          ]
+        },
+        {
+          "name": "Kubernetes",
+          "for": [
+            "SWE",
+            "STF",
+            "ENT",
+            "ML"
+          ]
+        },
+        {
+          "name": "Docker",
+          "for": [
+            "SWE",
+            "STF",
+            "ML",
+            "AI",
+            "SUP",
+            "NG",
+            "CS"
+          ]
+        },
+        {
+          "name": "Serverless (Lambda / Functions)",
+          "for": [
+            "SWE",
+            "SUP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "step": "stack",
+      "title": "Databases & data",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "for": [
+            "SWE",
+            "SUP",
+            "STF",
+            "AI",
+            "ENT"
+          ]
+        },
+        {
+          "name": "MySQL",
+          "for": [
+            "SWE",
+            "CS"
+          ]
+        },
+        {
+          "name": "SQLite"
+        },
+        {
+          "name": "MongoDB",
+          "for": [
+            "CS",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Redis",
+          "for": [
+            "SWE",
+            "STF",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Elasticsearch / OpenSearch",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "DynamoDB",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Cassandra / ScyllaDB",
+          "for": [
+            "STF",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Kafka",
+          "for": [
+            "SWE",
+            "STF",
+            "ENT",
+            "ML"
+          ]
+        },
+        {
+          "name": "RabbitMQ",
+          "for": [
+            "SWE"
+          ]
+        },
+        {
+          "name": "Snowflake / BigQuery",
+          "for": [
+            "ML",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Spark",
+          "for": [
+            "ML",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Airflow / Dagster",
+          "for": [
+            "ML"
+          ]
+        },
+        {
+          "name": "Vector DB (pgvector, Pinecone, Qdrant…)",
+          "for": [
+            "AI",
+            "ML"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "step": "tools",
+      "title": "Frontend & mobile",
+      "items": [
+        {
+          "name": "React",
+          "for": [
+            "SWE",
+            "SUP",
+            "CS",
+            "NG",
+            "FDE"
+          ]
+        },
+        {
+          "name": "Next.js",
+          "for": [
+            "SUP",
+            "CS",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Vue",
+          "for": [
+            "SWE",
+            "CS"
+          ]
+        },
+        {
+          "name": "Angular",
+          "for": [
+            "ENT",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Svelte"
+        },
+        {
+          "name": "Tailwind CSS",
+          "for": [
+            "SUP",
+            "CS",
+            "NG"
+          ]
+        },
+        {
+          "name": "React Native",
+          "for": [
+            "SUP"
+          ]
+        },
+        {
+          "name": "Flutter",
+          "for": [
+            "CS",
+            "NG"
+          ]
+        },
+        {
+          "name": "iOS (SwiftUI / UIKit)"
+        },
+        {
+          "name": "Android (Jetpack Compose)"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "step": "tools",
+      "title": "Backend frameworks",
+      "items": [
+        {
+          "name": "Node.js / Express",
+          "for": [
+            "SWE",
+            "SUP",
+            "CS",
+            "NG"
+          ]
+        },
+        {
+          "name": "NestJS",
+          "for": [
+            "SWE"
+          ]
+        },
+        {
+          "name": "FastAPI",
+          "for": [
+            "AI",
+            "ML",
+            "SWE",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Django",
+          "for": [
+            "SWE",
+            "CS",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Flask",
+          "for": [
+            "ML",
+            "NG"
+          ]
+        },
+        {
+          "name": "Spring Boot",
+          "for": [
+            "ENT",
+            "SWE"
+          ]
+        },
+        {
+          "name": ".NET / ASP.NET",
+          "for": [
+            "ENT"
+          ]
+        },
+        {
+          "name": "Laravel",
+          "for": [
+            "CS"
+          ]
+        },
+        {
+          "name": "Ruby on Rails",
+          "for": [
+            "SUP"
+          ]
+        },
+        {
+          "name": "gRPC",
+          "for": [
+            "STF",
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "GraphQL",
+          "for": [
+            "SWE",
+            "SUP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "step": "tools",
+      "title": "AI & ML",
+      "items": [
+        {
+          "name": "OpenAI API",
+          "for": [
+            "AI",
+            "SUP",
+            "FDE"
+          ]
+        },
+        {
+          "name": "Anthropic API",
+          "for": [
+            "AI",
+            "SUP",
+            "FDE"
+          ]
+        },
+        {
+          "name": "LangChain / LangGraph",
+          "for": [
+            "AI"
+          ]
+        },
+        {
+          "name": "LlamaIndex",
+          "for": [
+            "AI"
+          ]
+        },
+        {
+          "name": "RAG pipelines",
+          "for": [
+            "AI",
+            "FDE"
+          ]
+        },
+        {
+          "name": "Evals & LLM testing",
+          "for": [
+            "AI",
+            "ML"
+          ]
+        },
+        {
+          "name": "Agents / tool calling",
+          "for": [
+            "AI",
+            "SUP"
+          ]
+        },
+        {
+          "name": "MCP servers",
+          "for": [
+            "AI",
+            "FDE"
+          ]
+        },
+        {
+          "name": "PyTorch",
+          "for": [
+            "ML",
+            "AI"
+          ]
+        },
+        {
+          "name": "TensorFlow / Keras",
+          "for": [
+            "ML"
+          ]
+        },
+        {
+          "name": "Hugging Face",
+          "for": [
+            "ML",
+            "AI"
+          ]
+        },
+        {
+          "name": "scikit-learn",
+          "for": [
+            "ML",
+            "NG"
+          ]
+        },
+        {
+          "name": "MLflow / Weights & Biases",
+          "for": [
+            "ML"
+          ]
+        },
+        {
+          "name": "vLLM / model serving",
+          "for": [
+            "ML",
+            "AI"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "step": "tools",
+      "title": "DevOps & infrastructure",
+      "items": [
+        {
+          "name": "Terraform",
+          "for": [
+            "SWE",
+            "STF",
+            "ENT"
+          ]
+        },
+        {
+          "name": "GitHub Actions",
+          "for": [
+            "SWE",
+            "SUP",
+            "NG",
+            "CS"
+          ]
+        },
+        {
+          "name": "GitLab CI",
+          "for": [
+            "ENT"
+          ]
+        },
+        {
+          "name": "Jenkins",
+          "for": [
+            "ENT"
+          ]
+        },
+        {
+          "name": "Helm",
+          "for": [
+            "STF",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Argo CD",
+          "for": [
+            "STF"
+          ]
+        },
+        {
+          "name": "Nginx"
+        },
+        {
+          "name": "Ansible",
+          "for": [
+            "ENT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "step": "tools",
+      "title": "Testing, quality & observability",
+      "items": [
+        {
+          "name": "Unit & integration testing",
+          "for": [
+            "SWE",
+            "NG",
+            "CS"
+          ]
+        },
+        {
+          "name": "Jest / Vitest",
+          "for": [
+            "SWE",
+            "CS"
+          ]
+        },
+        {
+          "name": "Pytest",
+          "for": [
+            "AI",
+            "ML",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Playwright / Cypress",
+          "for": [
+            "SWE"
+          ]
+        },
+        {
+          "name": "Load testing (k6, Locust)",
+          "for": [
+            "STF",
+            "SWE"
+          ]
+        },
+        {
+          "name": "Prometheus / Grafana",
+          "for": [
+            "SWE",
+            "STF"
+          ]
+        },
+        {
+          "name": "Datadog",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "OpenTelemetry",
+          "for": [
+            "STF"
+          ]
+        },
+        {
+          "name": "Sentry",
+          "for": [
+            "SUP",
+            "SWE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "step": "tools",
+      "title": "Engineering practices",
+      "items": [
+        {
+          "name": "System design",
+          "for": [
+            "STF",
+            "SWE",
+            "EM"
+          ]
+        },
+        {
+          "name": "Distributed systems",
+          "for": [
+            "STF",
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Microservices",
+          "for": [
+            "SWE",
+            "ENT"
+          ]
+        },
+        {
+          "name": "Event-driven architecture",
+          "for": [
+            "STF",
+            "SWE"
+          ]
+        },
+        {
+          "name": "API design (REST)",
+          "for": [
+            "SWE",
+            "FDE",
+            "NG"
+          ]
+        },
+        {
+          "name": "Security / OWASP",
+          "for": [
+            "ENT"
+          ]
+        },
+        {
+          "name": "Performance optimisation",
+          "for": [
+            "SWE",
+            "STF"
+          ]
+        },
+        {
+          "name": "CI/CD",
+          "for": [
+            "SWE",
+            "SUP"
+          ]
+        },
+        {
+          "name": "Agile / Scrum",
+          "for": [
+            "EM",
+            "ENT"
+          ]
+        }
+      ]
+    }
+  ]
+}

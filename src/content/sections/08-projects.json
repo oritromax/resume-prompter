@@ -1,0 +1,187 @@
+{
+  "id": 8,
+  "title": "Projects",
+  "blurb": "Projects are the AI-era battleground: anyone can generate a repo. What hiring teams look for is evidence of a real user, a real constraint, and iteration you can describe.",
+  "variants": [
+    {
+      "id": 82,
+      "kind": "spec",
+      "title": "Problem · user · constraint · result",
+      "fits": [
+        "NG",
+        "CS",
+        "SWE",
+        "AI"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "Clinic Appointment System — Laravel, Vue, MySQL | github.com/you/clinic\n• Replaced a paper register for a 2-doctor clinic; in daily use 4 months.\n• Prevented double-booking with a unique slot constraint and 10-min hold; 40+ Pest tests in GitHub Actions.\n• Deployed on a Linux VPS behind Nginx with HTTPS and nightly backups.",
+      "why": "A real problem, a real user, a constraint you solved, tests, CI, deployment: the words job descriptions use.",
+      "watch": "'Used by 4 months' must be checkable if asked."
+    },
+    {
+      "id": 83,
+      "kind": "spec",
+      "title": "Deployed + tested + evaluated (AI)",
+      "fits": [
+        "AI",
+        "NG",
+        "CS"
+      ],
+      "grade": "C",
+      "sources": [
+        "S15",
+        "S14"
+      ],
+      "sample": "PaperCompass — arXiv RAG over 180k papers (hybrid BM25 + dense, re-rank) | github.com/…\n• Retrieval precision@5 = 0.82 on a 300-question hand-labelled set.\n• 420 stars; HN front page; 1,800 signups in 48 hours.",
+      "why": "'End-to-end, deployed, documented' is the stated difference between strong and weak AI projects.",
+      "watch": "Kaggle clones and tutorial reproductions read as weak even with good READMEs."
+    },
+    {
+      "id": 84,
+      "kind": "spec",
+      "title": "Maintained project",
+      "fits": [
+        "SWE",
+        "STF",
+        "SUP"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "docusaurus-plugin-x — maintainer, 3 releases; used by 120 repos (GitHub dependents).",
+      "why": "TIH's own example is a maintained project. Dependents and releases are checkable.",
+      "watch": "A dead repo with 9 stars is a risk, not a plus."
+    },
+    {
+      "id": 85,
+      "kind": "spec",
+      "title": "Selected deployments (FDE)",
+      "fits": [
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Rollout: retail, 400 stores. Discovery 2 weeks; ERP → POS integration (Go, SQS); live in 6; sync success 99.95%.",
+      "why": "Four phases per entry: discovery, integration, production, result.",
+      "watch": "Name the customer type, not the customer, if under NDA."
+    },
+    {
+      "id": 86,
+      "kind": "spec",
+      "title": "Live-product side project",
+      "fits": [
+        "SUP",
+        "CS",
+        "NG"
+      ],
+      "grade": "J",
+      "sources": [
+        "S15"
+      ],
+      "sample": "pricewatch.app — solo-built price tracker; 2,100 users; $340 MRR; on-call alone for 9 months.",
+      "why": "Live users beat any local demo and shows ownership of operations.",
+      "watch": "MRR or user figures must be real and traceable."
+    },
+    {
+      "id": 87,
+      "kind": "spec",
+      "title": "Academic capstone",
+      "fits": [
+        "NG"
+      ],
+      "grade": "J",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Capstone — distributed key-value store (Raft) in Go; passed Jepsen-style fault tests; 4-person team, I owned replication.",
+      "why": "Technically deep academic work is a legitimate signal for new-grad roles.",
+      "watch": "Name your part of a team project."
+    },
+    {
+      "id": 88,
+      "kind": "spec",
+      "title": "Competition / hackathon",
+      "fits": [
+        "NG",
+        "SUP"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "2026 | 1st of 50 teams | MLH Hackathon — voice agent for clinic intake",
+      "why": "TIH format: [Year][Quantification][Competition]. Short and checkable.",
+      "watch": "Hackathon wins fade; keep only the top one or two."
+    },
+    {
+      "id": 89,
+      "kind": "spec",
+      "title": "Case-study link",
+      "fits": [
+        "STF",
+        "SUP",
+        "AI"
+      ],
+      "grade": "J",
+      "sources": [
+        "S4"
+      ],
+      "sample": "Write-up: 'How we cut RAG hallucinations 9×' — yoursite.dev/rag-eval (read time 8 min)",
+      "why": "A writing sample is a signal AI cannot easily counterfeit when it includes real failure modes.",
+      "watch": "Never list an artifact that does not exist yet."
+    },
+    {
+      "id": 90,
+      "kind": "spec",
+      "title": "Two strong projects, not six",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2",
+        "S16"
+      ],
+      "sample": "Pick the 2 that most match the posting; cut the rest.",
+      "why": "Two strong projects beat six weak ones (practitioner guidance), and TIH asks for 'at least 2' with links.",
+      "watch": "Do not pad. Quality gets re-read."
+    },
+    {
+      "id": 91,
+      "kind": "avoid",
+      "title": "Leave-off list",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S15",
+        "S16"
+      ],
+      "sample": "AVOID  Todo app; weather app; e-commerce clone; Titanic dataset; any project without a link or a user.",
+      "why": "These are the entries the AI-engineer and switcher guides specifically name as weak.",
+      "watch": "If a clone has a twist (own data, own users), keep with the twist stated."
+    },
+    {
+      "id": 92,
+      "kind": "spec",
+      "title": "Repo hygiene before you link",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S20"
+      ],
+      "sample": "Pinned repos: real commit history, tests, a README with what broke and what you'd change. No 'initial commit' with 40 files.",
+      "why": "Single-commit complete repos read as generated elsewhere; reviewers cross-check the claim against the history.",
+      "watch": "This is a practitioner heuristic, not a measured detection rate."
+    }
+  ]
+}

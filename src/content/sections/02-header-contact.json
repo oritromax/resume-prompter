@@ -1,0 +1,139 @@
+{
+  "id": 2,
+  "title": "Header & contact",
+  "blurb": "Pure logistics, but three things matter in the AI era: location consistency across systems, a verifiable link set, and not leaking anything a parser or fraud screen misreads.",
+  "variants": [
+    {
+      "id": 12,
+      "kind": "spec",
+      "title": "Minimal professional header",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Full Name\nCity, Country  |  name@gmail.com  |  +00 000 000 000  |  linkedin.com/in/handle  |  github.com/handle",
+      "why": "TIH's must-haves: name, personal phone and email, location, LinkedIn. GitHub and site are 'good-to-have'. Use '|' or tabs as dividers.",
+      "watch": "Never a work email or work phone."
+    },
+    {
+      "id": 13,
+      "kind": "spec",
+      "title": "Header + remote signal",
+      "fits": [
+        "SWE",
+        "AI",
+        "SUP",
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S21"
+      ],
+      "sample": "Dhaka, Bangladesh (UTC+6)  |  4-hour overlap with US Eastern 06:00–10:00 ET  |  …",
+      "why": "Remote postings filter on country and time-zone overlap, often before keywords. A real, kept overlap beats 'flexible hours'.",
+      "watch": "State only an overlap you actually keep. A claimed willingness reads as a dodge."
+    },
+    {
+      "id": 14,
+      "kind": "spec",
+      "title": "Single best link",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11",
+        "S20"
+      ],
+      "sample": "github.com/handle   (pinned: 3 repos)  — or —  yoursite.dev/work",
+      "why": "One well-chosen link is more likely to be opened than five. In the AI era the link is also your answer to 'did you really build this'.",
+      "watch": "Audit what's behind the link first (Sections 8 and 13)."
+    },
+    {
+      "id": 15,
+      "kind": "spec",
+      "title": "Work-authorisation line in header",
+      "fits": [
+        "ENT",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S21",
+        "S18"
+      ],
+      "sample": "Authorized to work in the US, no sponsorship required",
+      "why": "Useful only where knockout screening is likely and you can truthfully say yes.",
+      "watch": "Putting an untrue line is a background-check risk. Where the portal asks, answer there; omitting the answer early filters you with no email.",
+      "preselect": false
+    },
+    {
+      "id": 16,
+      "kind": "spec",
+      "title": "No authorisation on the resume",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S18"
+      ],
+      "sample": "(Answer the portal's yes/no question; keep the PDF clean)",
+      "why": "The documented automatic rejection in Greenhouse/Workday is the knockout question on the form, not the resume text. Get the form answer right.",
+      "watch": "If a posting says 'must state work authorization on resume', obey the posting."
+    },
+    {
+      "id": 17,
+      "kind": "spec",
+      "title": "Competitive-coding line",
+      "fits": [
+        "NG",
+        "ENT"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "LeetCode: top 3% (rating 2,000+)  |  Codeforces: Expert",
+      "why": "TIH lists coding-platform ranks as a good-to-have for strong results; relevant to big-tech new-grad loops.",
+      "watch": "Skip unless the number is impressive. A low rank is a negative signal on a header line.",
+      "preselect": false
+    },
+    {
+      "id": 18,
+      "kind": "spec",
+      "title": "Location consistency rule",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "A",
+      "sources": [
+        "S1",
+        "S21"
+      ],
+      "sample": "Header city = LinkedIn city = application-portal city",
+      "why": "Mismatched locations across systems can trigger parser or fraud flags; Greenhouse reports that candidate-location misstatement is one of the fraud patterns recruiters now watch for (31% saw candidates in a different time zone than stated).",
+      "watch": "If you are relocating, say 'Relocating to X, month year' everywhere or nowhere."
+    },
+    {
+      "id": 19,
+      "kind": "spec",
+      "title": "No photo",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S13",
+        "S2"
+      ],
+      "sample": "(Omit photo, date of birth, marital status, full address)",
+      "why": "Unneeded for engineering roles in most markets; photos can scramble parsers and add bias risk.",
+      "watch": "Some regions expect a photo. If you are applying locally there and the posting asks, follow local norm.",
+      "managedBy": "photo"
+    }
+  ]
+}

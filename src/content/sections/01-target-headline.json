@@ -1,0 +1,181 @@
+{
+  "id": 1,
+  "title": "Target & headline",
+  "blurb": "The line under your name. It is what a parser reads as your title and what a human reads first. It is the one place you may position for the role; job titles in the Experience section must stay exact.",
+  "variants": [
+    {
+      "id": 1,
+      "kind": "spec",
+      "title": "Exact-title mirror",
+      "fits": [
+        "SWE",
+        "ENT",
+        "STF"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2",
+        "S23"
+      ],
+      "sample": "Senior Backend Engineer | Go, PostgreSQL, Kubernetes",
+      "why": "Mirrors the posting's own title plus 2–3 stack terms. Title match carries disproportionate weight in the sources that measured it; TIH wants the headline under 10 words.",
+      "watch": "If the posting title is inflated or vague (\"Rockstar Ninja\"), mirror the closest real noun, not the nonsense."
+    },
+    {
+      "id": 2,
+      "kind": "spec",
+      "title": "Title + proof",
+      "fits": [
+        "AI",
+        "SWE",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "AI Engineer — shipped RAG and agent features to 40k+ users",
+      "why": "One clause of evidence turns a label into a claim. Works best when the number is the same one that opens your first bullet.",
+      "watch": "Don't claim 'AI Engineer' unless you shipped an LLM feature. If it was a prototype, say 'prototype' in the bullet (Section 6)."
+    },
+    {
+      "id": 3,
+      "kind": "spec",
+      "title": "Bridge headline (title ≠ target)",
+      "fits": [
+        "SWE",
+        "AI",
+        "CS"
+      ],
+      "grade": "J",
+      "sources": [],
+      "sample": "Backend Engineer, LLM platform and internal agents",
+      "why": "When your real title says 'Software Engineer' but the last two years were AI work, the headline can name the lane. The real title stays in Experience.",
+      "watch": "Never edit the job title itself. A headline is positioning; a changed title is a background-check failure."
+    },
+    {
+      "id": 4,
+      "kind": "spec",
+      "title": "Domain-anchored",
+      "fits": [
+        "SWE",
+        "FDE",
+        "ENT",
+        "SUP"
+      ],
+      "grade": "J",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Software Engineer — payments, ledgers and reconciliation",
+      "why": "Domain expertise is the thing an AI-assisted generalist cannot fake in a screen. Strong when the posting is domain-specific (fintech, health, retail).",
+      "watch": "Pointless if the target domain is different from yours."
+    },
+    {
+      "id": 5,
+      "kind": "spec",
+      "title": "Scope-led IC headline",
+      "fits": [
+        "STF"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Staff Engineer — platform and reliability across 6 product teams",
+      "why": "Staff scans look for scope before craft: teams and systems in the first words.",
+      "watch": "A number you can't defend in a panel is worse than no number."
+    },
+    {
+      "id": 6,
+      "kind": "spec",
+      "title": "Manager headline",
+      "fits": [
+        "EM"
+      ],
+      "grade": "C",
+      "sources": [
+        "S13",
+        "S23"
+      ],
+      "sample": "Engineering Manager — platform teams of 6–15 engineers",
+      "why": "States level of scope (team size) up front, which is what an EM calibration discussion compares.",
+      "watch": "Keep exactly one 'still hands-on' signal on the whole resume, not one per section."
+    },
+    {
+      "id": 7,
+      "kind": "spec",
+      "title": "Student headline",
+      "fits": [
+        "NG"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Computer Science senior (graduating May 2027) — backend and ML, seeking SWE new-grad roles",
+      "why": "Graduation date and intent in the first line saves a recruiter a decision; TIH puts Education first for students.",
+      "watch": "Don't write 'seeking opportunities to grow'. Name the role."
+    },
+    {
+      "id": 8,
+      "kind": "spec",
+      "title": "Career-switch headline",
+      "fits": [
+        "CS"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "Backend Developer (Python / Django) — previously 6 years in data analytics",
+      "why": "Leads with the target title, keeps the past visible. Parsers and recruiters weight the top of the document.",
+      "watch": "Erasing the old career entirely creates an unexplained gap; keep it, reframe it (Section 12)."
+    },
+    {
+      "id": 9,
+      "kind": "spec",
+      "title": "Customer-facing headline",
+      "fits": [
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Forward Deployed Engineer — integrations and customer-specific builds",
+      "why": "Names the integration/customer pairing the role is about.",
+      "watch": "Skip if you have no customer-facing delivery to back it."
+    },
+    {
+      "id": 10,
+      "kind": "spec",
+      "title": "Founding-engineer headline",
+      "fits": [
+        "SUP"
+      ],
+      "grade": "J",
+      "sources": [
+        "S15"
+      ],
+      "sample": "Full-stack engineer — 0→1 products, on-call, and the first 10 hires' codebase",
+      "why": "Startups buy breadth and ownership; the headline should say you've carried both.",
+      "watch": "Only if true. Founding teams verify fast."
+    },
+    {
+      "id": 11,
+      "kind": "spec",
+      "title": "No headline",
+      "fits": [
+        "ENT",
+        "SWE"
+      ],
+      "grade": "J",
+      "sources": [],
+      "sample": "(Name, contact line, straight into Summary or Skills)",
+      "why": "Large ATS configurations parse the most recent job title; a long custom headline adds nothing the title field doesn't.",
+      "watch": "Loses the one free line of positioning. Use only if V1 would just repeat your current title.",
+      "preselect": false
+    }
+  ]
+}

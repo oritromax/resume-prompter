@@ -1,0 +1,147 @@
+{
+  "id": 13,
+  "title": "Integrity & AI-assisted writing",
+  "blurb": "The documents are now read under suspicion. Greenhouse reports that 91% of recruiters and hiring managers have spotted or suspected candidate deception, and resume exaggeration is the most common form (63%). The best defence is a resume where every line is defensible.",
+  "variants": [
+    {
+      "id": 127,
+      "kind": "spec",
+      "title": "Line-by-line defence test",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "A",
+      "sources": [
+        "S1"
+      ],
+      "sample": "For every bullet: can you explain the decision, the alternative you rejected, and where the number came from?",
+      "why": "Recruiters and hiring managers are tightening verification and hiring managers' involvement has increased (68%). The resume must survive that conversation.",
+      "watch": "If you can't, cut or soften the line."
+    },
+    {
+      "id": 128,
+      "kind": "spec",
+      "title": "Link every claim you can",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S11"
+      ],
+      "sample": "PR, release notes, demo, repo, write-up, live URL.",
+      "why": "Open-source and public artefacts are verifiable in under a minute, which is the property you want.",
+      "watch": "A private-repo claim needs an NDA-safe description."
+    },
+    {
+      "id": 129,
+      "kind": "spec",
+      "title": "No hidden text",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "A",
+      "sources": [
+        "S5",
+        "S1"
+      ],
+      "sample": "Never embed white-on-white keywords or instructions to an AI screener.",
+      "why": "Duke/hireEZ found at least 1% of 200,000 resumes contained hidden prompt injections; Greenhouse's candidate-side findings include 41% admitting to prompt injection (its sample is people who admitted deceptive tactics, so read as a floor on awareness, not a base rate). Text-layer extraction reads every character; the downside is being flagged.",
+      "watch": "No upside is documented that survives a human read."
+    },
+    {
+      "id": 130,
+      "kind": "spec",
+      "title": "Spelling and grammar: zero tolerance",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "A",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "sample": "Run a spell check and a human read. Every time.",
+      "why": "In the MIT/NBER field experiment, resumes with >99% correct spelling were hired nearly 3× as often in month one as those under 90%; algorithmic help with spelling/grammar produced 7.8% more offers. interviewing.io's older data also flagged typos as a strong signal.",
+      "watch": "The studied population was freelancers on a mostly non-US platform; the direction is consistent, the magnitude may differ for engineers."
+    },
+    {
+      "id": 131,
+      "kind": "spec",
+      "title": "AI for light edit only",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "A",
+      "sources": [
+        "S3"
+      ],
+      "sample": "Use AI for grammar, spelling and consistency. You write the content and the claims.",
+      "why": "That use case is the one measured in the NBER experiment; the sources do not support generative drafting of experience claims.",
+      "watch": "If the posting names an AI-use clause, follow it exactly."
+    },
+    {
+      "id": 132,
+      "kind": "spec",
+      "title": "AI draft, human rewrite, human fact-check",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Let the model draft bullets from your record; then rewrite in your voice and verify each number against evidence.",
+      "why": "Common practice; acceptable when the facts are yours.",
+      "watch": "Models add overclaims (dropping qualifiers like 'familiar' or 'planned'). Check every adjective and number."
+    },
+    {
+      "id": 133,
+      "kind": "spec",
+      "title": "No AI at all (posting says so)",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23",
+        "S1"
+      ],
+      "sample": "Write it yourself. Ask for human feedback, not a model draft.",
+      "why": "Employers increasingly state AI-use limits; a note that reads as model-written fails the first test the posting names.",
+      "watch": "Your voice shows; accept rough edges over polished suspicion.",
+      "preselect": false
+    },
+    {
+      "id": 134,
+      "kind": "spec",
+      "title": "AI-tells sweep",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Cut: next-generation, single source of truth, advanced, hardened, spanning, sealed, world-class, leverage, delve, synergy; also 'passionate', 'results-driven'.",
+      "why": "These show up in generated and generic text and carry no information. Cutting them helps either way.",
+      "watch": "Cut, don't replace with a synonym."
+    },
+    {
+      "id": 135,
+      "kind": "info",
+      "title": "Don't trust the 'AI detector' fear",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S18",
+        "S17"
+      ],
+      "sample": "Enterprise ATS (Greenhouse, Workday, Lever, iCIMS) do not run generative-text detectors that auto-reject resumes.",
+      "why": "Greenhouse states Talent Matching does not auto-reject or auto-advance anyone. The documented auto-rejection is knockout questions on the form.",
+      "watch": "Humans and hiring-manager suspicion are the real filter; authenticity matters there."
+    }
+  ]
+}
