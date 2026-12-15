@@ -111,9 +111,10 @@ export function railHTML(s: State) {
 
 /* ---------------- screens ---------------- */
 
-function intro(st: Step, extra = '') {
+/** The screen's heading. It is the page's h1, except on the first screen where the hero holds the h1. */
+function intro(st: Step, extra = '', tag: 'h1' | 'h2' = 'h1') {
   const i = STEP_INTRO[st.id];
-  return `<div class="intro"><div class="kick">${icon(st.icon)}${esc(st.phase)}</div><h1 class="q">${esc(i.q)}</h1><p class="sub">${esc(i.sub)}</p>${extra}</div>`;
+  return `<div class="intro"><div class="kick">${icon(st.icon)}${esc(st.phase)}</div><${tag} class="q">${esc(i.q)}</${tag}><p class="sub">${esc(i.sub)}</p>${extra}</div>`;
 }
 
 function roleHTML(s: State) {
@@ -128,7 +129,7 @@ function roleHTML(s: State) {
         <li><span>3</span><div><b>Paste</b>Into ChatGPT, Claude or Gemini. It asks, then writes.</div></li>
       </ol>
     </div>` : '';
-  return `${hero}${intro(STEPS[0])}
+  return `${hero}${intro(STEPS[0], '', hero ? 'h2' : 'h1')}
   <div class="roles">${JOB_TYPES.map(t => `
     <button class="role ${s.type === t.id ? 'on' : ''}" data-a="type" data-v="${t.id}" aria-pressed="${s.type === t.id}">
       <span class="role-ic">${icon(t.id)}</span>
@@ -337,7 +338,7 @@ function lookHTML(s: State) {
 
 export function highlightPrompt(p: string) {
   return esc(p).split('\n').map(l => {
-    if (l.startsWith('# ')) return `<span class="ph1">${l}</span>`;
+    if (l.startsWith('# ')) return `<span class="ph1"><b>#</b>${l.slice(1)}</span>`;
     if (l.startsWith('## ')) return `<span class="ph2">${l}</span>`;
     return l
       .replace(/^(\s*)(TEMPLATE|WHY|WATCH|ASK ME|SHAPE \(form only, never copy\)):/, '$1<span class="pk">$2:</span>')
