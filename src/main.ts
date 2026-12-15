@@ -144,11 +144,25 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/* ---------------- start-over dialog ---------------- */
+
+let lastFocus: HTMLElement | null = null;
+function openConfirm() {
+  lastFocus = document.activeElement as HTMLElement;
+  $('#confirm')!.classList.remove('hide');
+  $<HTMLButtonElement>('[data-a="confirm-no"]')!.focus();
+}
+function closeConfirm() {
+  $('#confirm')!.classList.add('hide');
+  lastFocus?.focus();
+}
+
 /* ---------------- events ---------------- */
 
 let advanceTimer = 0;
 
 document.addEventListener('click', e => {
+  if ((e.target as HTMLElement).id === 'confirm') { closeConfirm(); return; }
   const a = (e.target as HTMLElement).closest<HTMLElement>('[data-a]');
   if (!a || (a as HTMLButtonElement).disabled || a.tagName === 'FORM' || a.tagName === 'INPUT') return;
   const act = a.dataset.a!, v = a.dataset.v!;
@@ -197,12 +211,13 @@ document.addEventListener('click', e => {
     case 'tab': S.tab = v as 'prompt' | 'checklist'; refresh(); break;
     case 'copy': void copy(v as 'prompt' | 'checklist'); break;
     case 'dl': download(); break;
-    case 'reset':
-      if (confirm('Start over? This clears every answer on the page.')) {
-        reset();
-        query = '';
-        go(0);
-      }
+    case 'reset': openConfirm(); break;
+    case 'confirm-no': closeConfirm(); break;
+    case 'confirm-yes':
+      closeConfirm();
+      reset();
+      query = '';
+      go(0);
       break;
   }
 });
@@ -227,6 +242,7 @@ document.addEventListener('submit', e => {
 });
 
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('#confirm')!.classList.contains('hide')) { closeConfirm(); return; }
   const t = e.target as HTMLElement;
   if ((e.key === ' ' || e.key === 'Enter') && t.getAttribute('role') === 'checkbox' && t.dataset.a) {
     e.preventDefault();

@@ -17,7 +17,7 @@ export function shellHTML() {
   <a class="skip" href="#app">Skip to the builder</a>
   <header class="topbar"><div class="topbar-in">
     <a class="brand" href="https://mentorship.bd" target="_blank" rel="noopener">
-      <img src="/favicon.svg" alt="" width="30" height="30">
+      <img src="${import.meta.env.BASE_URL}favicon.svg" alt="" width="30" height="30">
       <span><b>Oritro's Mentorship</b><i>Resume Prompt Builder</i></span>
     </a>
     <div class="topbar-r">
@@ -44,7 +44,14 @@ export function shellHTML() {
       <span>A free tool by <a href="https://mentorship.bd" target="_blank" rel="noopener">Oritro's Mentorship</a>, the software engineering mentorship program.</span>
       <span class="foot-r"><button class="linkbtn" data-a="reset">${icon('reset')}Start over</button></span>
     </div>
-  </footer>`;
+  </footer>
+  <div class="modal hide" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-h">
+    <div class="modal-card">
+      <h2 id="confirm-h">Start over?</h2>
+      <p>This clears every answer on the page. Because nothing is saved, there is no undo.</p>
+      <div class="modal-a"><button class="btn ghost" data-a="confirm-no">Keep my answers</button><button class="btn danger" data-a="confirm-yes">${icon('reset')}<span>Clear everything</span></button></div>
+    </div>
+  </div>`;
 }
 
 export function stepperHTML(s: State) {
