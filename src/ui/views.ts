@@ -23,7 +23,7 @@ export function shellHTML() {
       <span><b>Oritro's Mentorship</b><i>Resume Prompt Builder</i></span>
     </a>
     <div class="topbar-r">
-      <span class="pill-safe" title="Everything stays in this browser tab">${icon('lock')}Nothing is saved or sent</span>
+      <span class="pill-safe" title="Everything stays in this browser tab">${icon('lock')}Your answers are never saved</span>
       <a class="toplink" href="https://mentorship.bd" target="_blank" rel="noopener">mentorship.bd ${icon('external')}</a>
     </div>
   </div></header>
@@ -38,9 +38,9 @@ export function shellHTML() {
   <footer class="foot">
     <div class="privacy">
       <span class="privacy-ic">${icon('shield')}</span>
-      <div><b>This site does not save anything you type.</b>
-      It is a static page: no account, no database, no analytics, and the page is not allowed to make network requests.
-      Your answers live only in this browser tab and disappear when you close or reload it. Copy your prompt before you leave.</div>
+      <div><b>Your answers never leave this page.</b>
+      <p>Everything you type or pick stays in this browser tab. It is never saved and never sent anywhere. Close or reload the tab and it's gone, so copy your prompt before you leave.</p>
+      <p>We do count visits, with privacy-friendly analytics we host ourselves. It sees which page you're on, the site that sent you, your screen size and language, and which buttons get clicked, so we know how many people the tool helps. It uses no cookies, never sees what you type, and the data is never sold or shared with advertisers or marketers.</p></div>
     </div>
     <div class="foot-row">
       <span>A free tool by <a href="https://mentorship.bd" target="_blank" rel="noopener">Oritro's Mentorship</a>, the software engineering mentorship program.</span>
@@ -50,7 +50,7 @@ export function shellHTML() {
   <div class="modal hide" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-h">
     <div class="modal-card">
       <h2 id="confirm-h">Start over?</h2>
-      <p>This clears every answer on the page. Because nothing is saved, there is no undo.</p>
+      <p>This clears every answer on the page. Because your answers are never saved, there is no undo.</p>
       <div class="modal-a"><button class="btn ghost" data-a="confirm-no">Keep my answers</button><button class="btn danger" data-a="confirm-yes">${icon('reset')}<span>Clear everything</span></button></div>
     </div>
   </div>`;
@@ -151,7 +151,7 @@ function youHTML(s: State) {
     <section class="card">
       <h2 class="card-h">${icon('briefcase')}The job</h2>
       <label class="field"><span>Job title you are targeting <em>Use the exact title from the posting if you have one.</em></span>
-        <input id="f-title" type="text" autocomplete="off" placeholder="e.g. Senior Backend Engineer" value="${esc(s.title)}"></label>
+        <input class="rr-block" id="f-title" type="text" autocomplete="off" placeholder="e.g. Senior Backend Engineer" value="${esc(s.title)}"></label>
       <div class="field"><span>Years of professional experience</span>${seg('Years', YEARS.map(y => [y[0], y[1]] as [string, string]), s.years, 'years')}</div>
     </section>
     <section class="card">
@@ -222,7 +222,7 @@ function commHTML(s: State) {
       <p class="comm-a"><span>AI will ask</span>${esc(c.ask)}</p>
     </div>`).join('')}</div>
   <section class="card slim"><label class="field"><span>Spoken languages <em>Optional. e.g. English (professional), Bangla (native)</em></span>
-    <input id="f-spoken" type="text" autocomplete="off" value="${esc(s.spoken)}" placeholder="English (professional), Bangla (native)"></label></section>`;
+    <input class="rr-block" id="f-spoken" type="text" autocomplete="off" value="${esc(s.spoken)}" placeholder="English (professional), Bangla (native)"></label></section>`;
 }
 
 function vcardHTML(v: Variant, on: boolean, suggested: boolean) {
@@ -406,9 +406,9 @@ function outHTML(s: State, prompt: string) {
       <section class="card">
         <h2 class="card-h">${icon('file')}Add your material <em>Optional</em></h2>
         <p class="card-p">Paste here to bake it into the prompt, or leave blank and paste it into the AI later.</p>
-        <label class="field"><span>Job posting</span><textarea id="f-jd" rows="5" placeholder="Paste the full job posting">${esc(s.jd)}</textarea></label>
-        <label class="field"><span>Your facts <em>Fastest start: paste your current resume or LinkedIn export, then add rough notes.</em></span><textarea id="f-facts" rows="8" placeholder="Acme Corp, Backend Engineer, 2022–now&#10;- moved payments to Kafka, team of 4&#10;- p95 latency 800ms → 200ms (Grafana)&#10;…">${esc(s.facts)}</textarea></label>
-        <p class="note">${icon('lock')}Stays in this tab. Nothing is uploaded.</p>
+        <label class="field"><span>Job posting</span><textarea class="rr-block" id="f-jd" rows="5" placeholder="Paste the full job posting">${esc(s.jd)}</textarea></label>
+        <label class="field"><span>Your facts <em>Fastest start: paste your current resume or LinkedIn export, then add rough notes.</em></span><textarea class="rr-block" id="f-facts" rows="8" placeholder="Acme Corp, Backend Engineer, 2022–now&#10;- moved payments to Kafka, team of 4&#10;- p95 latency 800ms → 200ms (Grafana)&#10;…">${esc(s.facts)}</textarea></label>
+        <p class="note">${icon('lock')}Stays in this tab. Never uploaded or saved.</p>
       </section>
       <section class="card howto">
         <h2 class="card-h">${icon('list')}Then</h2>
@@ -421,7 +421,7 @@ function outHTML(s: State, prompt: string) {
         <button role="tab" aria-selected="${s.tab === 'checklist'}" class="${s.tab === 'checklist' ? 'on' : ''}" data-a="tab" data-v="checklist">${icon('list')}Checklist</button>
       </div>
       <div class="${s.tab === 'prompt' ? '' : 'hide'}">
-        <div id="prompt-view">${promptViewHTML(s)}</div>
+        <div id="prompt-view" class="rr-block">${promptViewHTML(s)}</div>
       </div>
       <div class="${s.tab === 'checklist' ? '' : 'hide'}">
         <div class="pbar"><button class="btn primary" data-a="copy" data-v="checklist">${icon('copy')}<span>Copy checklist</span></button></div>

@@ -293,6 +293,11 @@ document.addEventListener('change', e => {
 });
 
 // Nothing is saved, so warn before the tab closes once there is something to lose.
+// Copied text can include someone's resume facts. Stop the copy event before it reaches any
+// document-level listener (the visitor analytics can record copied text). Copying still works:
+// this only stops propagation, it never cancels the copy itself.
+window.addEventListener('copy', e => e.stopPropagation(), true);
+
 window.addEventListener('beforeunload', e => {
   if (S.max > 0) { e.preventDefault(); e.returnValue = ''; }
 });

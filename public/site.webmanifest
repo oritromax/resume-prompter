@@ -1,7 +1,7 @@
 {
   "name": "Resume Prompt Builder · Oritro's Mentorship",
   "short_name": "Resume Prompt",
-  "description": "Build a precise AI prompt for your software engineering resume. Nothing is saved.",
+  "description": "Build a precise AI prompt for your software engineering resume. Your answers are never saved.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
