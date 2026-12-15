@@ -1,0 +1,135 @@
+{
+  "regions": [
+    {
+      "id": "bd",
+      "label": "Bangladesh (local companies)",
+      "photo": "common",
+      "note": "Many local employers still expect a small professional photo."
+    },
+    {
+      "id": "remote",
+      "label": "Remote, for international companies",
+      "photo": "avoid",
+      "note": "Most US/EU-headquartered companies prefer no photo."
+    },
+    {
+      "id": "na",
+      "label": "United States or Canada",
+      "photo": "avoid",
+      "note": "Photos are discouraged; many recruiters drop resumes with one to avoid bias claims."
+    },
+    {
+      "id": "uk",
+      "label": "UK or Ireland",
+      "photo": "avoid",
+      "note": "Photos are not expected and can count against you."
+    },
+    {
+      "id": "eu",
+      "label": "Continental Europe",
+      "photo": "optional",
+      "note": "Common in Germany, Austria and Switzerland; fading at international tech companies."
+    },
+    {
+      "id": "gulf",
+      "label": "Middle East / Gulf",
+      "photo": "common",
+      "note": "A professional photo is common and often expected."
+    },
+    {
+      "id": "apac",
+      "label": "Asia-Pacific (Singapore, Japan, Malaysia…)",
+      "photo": "optional",
+      "note": "Varies by country; Japan expects one, Singapore and Australia mostly do not."
+    },
+    {
+      "id": "mixed",
+      "label": "A mix of the above",
+      "photo": "avoid",
+      "note": "Keep a no-photo version as your default; add a photo only where the posting asks."
+    }
+  ],
+  "photo": [
+    {
+      "id": "none",
+      "label": "No photo",
+      "desc": "Safest default for engineering roles. Keeps the parser happy and removes bias risk."
+    },
+    {
+      "id": "photo",
+      "label": "Include a photo",
+      "desc": "Small, professional headshot, plain background, top corner. Only where the market expects it."
+    }
+  ],
+  "colors": [
+    {
+      "id": "none",
+      "label": "No design instructions",
+      "desc": "The prompt says nothing about colour. You style it yourself."
+    },
+    {
+      "id": "ink",
+      "label": "Ink",
+      "hex": "#1A1A1A",
+      "desc": "Pure black and grey. Can't go wrong."
+    },
+    {
+      "id": "teal",
+      "label": "Teal",
+      "hex": "#0D7A6F",
+      "desc": "Calm and modern."
+    },
+    {
+      "id": "navy",
+      "label": "Navy",
+      "hex": "#1F3A5F",
+      "desc": "Classic, corporate-safe."
+    },
+    {
+      "id": "forest",
+      "label": "Forest",
+      "hex": "#2F5D3A",
+      "desc": "Quiet and grounded."
+    },
+    {
+      "id": "burgundy",
+      "label": "Burgundy",
+      "hex": "#7A2E3A",
+      "desc": "Warm, a little bolder."
+    },
+    {
+      "id": "slate",
+      "label": "Slate",
+      "hex": "#3D4F63",
+      "desc": "Cool blue-grey, very understated."
+    },
+    {
+      "id": "plum",
+      "label": "Plum",
+      "hex": "#5B3A6E",
+      "desc": "Distinctive without shouting."
+    }
+  ],
+  "type": [
+    {
+      "id": "none",
+      "label": "No preference"
+    },
+    {
+      "id": "sans",
+      "label": "Clean sans-serif",
+      "desc": "Calibri, Arial, Helvetica or Inter. Crisp on screen.",
+      "stack": "Calibri, Arial, Helvetica or Inter"
+    },
+    {
+      "id": "serif",
+      "label": "Classic serif",
+      "desc": "Georgia, Cambria or Charter. Reads well in print.",
+      "stack": "Georgia, Cambria or Charter"
+    }
+  ],
+  "length": {
+    "1": "One page. Use narrow margins (0.5–0.75 in) before shrinking type; 10 pt minimum.",
+    "2": "Two pages. Page two at least ~85% full; every line must earn its place."
+  }
+}

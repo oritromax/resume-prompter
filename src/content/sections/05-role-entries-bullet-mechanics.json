@@ -1,0 +1,154 @@
+{
+  "id": 5,
+  "title": "Role entries & bullet mechanics",
+  "blurb": "How each job is laid out and how many bullets it earns. These are structural variants; bullet content patterns are in Section 6.",
+  "variants": [
+    {
+      "id": 44,
+      "kind": "spec",
+      "title": "One-line role header (TIH)",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Facebook, Singapore | Front End Engineering Lead | 08/2018 – Present",
+      "why": "TIH structure: company, location, title, dates.",
+      "watch": "Use one date format everywhere."
+    },
+    {
+      "id": 45,
+      "kind": "spec",
+      "title": "Stacked promotions",
+      "fits": [
+        "SWE",
+        "STF",
+        "ENT"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Acme Corp, Remote\n  Staff Engineer       03/2024 – Present\n  Senior Engineer      01/2021 – 02/2024\n  Engineer             06/2018 – 12/2020",
+      "why": "Shows growth and keeps company name once; parsers still pick up each title.",
+      "watch": "If your title changed but responsibilities didn't, don't dress it up."
+    },
+    {
+      "id": 46,
+      "kind": "spec",
+      "title": "Bullet count by recency",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2",
+        "S23"
+      ],
+      "sample": "Current role: 4–6 bullets. Previous: 3–4. Older than ~8 years: 1–2 lines. Older than ~15 years: drop unless it supports the story.",
+      "why": "Highlighting a few strong achievements beats many average ones.",
+      "watch": "Sub-4 bullets on the current role looks thin."
+    },
+    {
+      "id": 47,
+      "kind": "spec",
+      "title": "First bullet is the win",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12",
+        "S23"
+      ],
+      "sample": "Lead with the outcome, never with scope or duties.",
+      "why": "Staff and EM rubrics both say the scope signal must be in the first words of bullet one, not bullet four.",
+      "watch": "Don't open with 'Responsible for' or 'Worked on'."
+    },
+    {
+      "id": 48,
+      "kind": "spec",
+      "title": "Bullet length",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23"
+      ],
+      "sample": "One line ideal; two lines should fill 1.2–1.8.",
+      "why": "A one-line bullet is scannable; a 2.1-line bullet orphans a few words.",
+      "watch": "Ignore if the print layout is two-column. You shouldn't have that."
+    },
+    {
+      "id": 49,
+      "kind": "spec",
+      "title": "Present-tense framing line",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Current role: subtitle states framing (\"Owns the payments platform; team of 7\") then past-tense bullets.",
+      "why": "Mixing tenses mid-list reads as two voices.",
+      "watch": "Don't write all current bullets in present tense unless you really are still doing each."
+    },
+    {
+      "id": 50,
+      "kind": "spec",
+      "title": "Experience before education",
+      "fits": [
+        "SWE",
+        "STF",
+        "EM",
+        "AI"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Order: header → summary → skills → experience → projects → education",
+      "why": "TIH's recommended order. For 3+ years, experience beats education.",
+      "watch": "Fresh grads should flip (see Section 10)."
+    },
+    {
+      "id": 51,
+      "kind": "spec",
+      "title": "Projects first",
+      "fits": [
+        "NG",
+        "CS"
+      ],
+      "grade": "A",
+      "sources": [
+        "S4",
+        "S16"
+      ],
+      "sample": "Order: header → summary → skills → projects → experience → education",
+      "why": "When projects are stronger than jobs, surface them. In interviewing.io's experiment, engineers judged resumes that included projects slightly more accurately (small, pre-AI sample).",
+      "watch": "Only if projects are real, live, and linked.",
+      "effects": [
+        "projectsBeforeExperience"
+      ]
+    },
+    {
+      "id": 52,
+      "kind": "spec",
+      "title": "Selected-deployments block",
+      "fits": [
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Selected deployments\n• Retail chain, 400 stores: ERP → POS sync (Go, SQS). Discovery 2 wks → live in 6; 99.95% sync success.",
+      "why": "Discovery → integration → production → result: the FDE story in four phrases.",
+      "watch": "No client names you can't use."
+    }
+  ]
+}

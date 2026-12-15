@@ -1,0 +1,159 @@
+{
+  "id": 12,
+  "title": "Non-linear careers & role shifts",
+  "blurb": "How to handle the shapes real careers take. In every case the principle is the same: order and translate, never delete.",
+  "variants": [
+    {
+      "id": 117,
+      "kind": "spec",
+      "title": "Career switcher: technical section first",
+      "fits": [
+        "CS"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "TECHNICAL EXPERIENCE (freelance, projects)\nPROFESSIONAL EXPERIENCE (previous career)",
+      "why": "Recruiters and parsers weigh the top of the document; if the first title is the old career, keyword searches rank you lower.",
+      "watch": "Don't invent freelance work to fill the section."
+    },
+    {
+      "id": 118,
+      "kind": "spec",
+      "title": "Old career, re-translated",
+      "fits": [
+        "CS"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "Senior Accountant — Northwind | 2016–2024\n• Automated bank-to-ledger reconciliation for 40 vendors in Python and Power Query; close prep 3 days → 1.\n• Wrote SQL against the ERP reporting DB, replacing hand-built reports.",
+      "why": "Each bullet is still true; each surfaces a transferable skill. Only rewrite what's real.",
+      "watch": "Never write automation you didn't do."
+    },
+    {
+      "id": 119,
+      "kind": "spec",
+      "title": "IC → EM (invert)",
+      "fits": [
+        "EM"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23",
+        "S13"
+      ],
+      "sample": "Summary leads with team scope; each role's hands-on engineering drops to one backing clause; exactly one 'still builds' line on the whole page.",
+      "why": "Same record, re-cut: management first, engineering as credibility.",
+      "watch": "A second 'still codes' line reads as a worry."
+    },
+    {
+      "id": 120,
+      "kind": "spec",
+      "title": "EM → IC (lead with build)",
+      "fits": [
+        "SWE",
+        "STF",
+        "AI"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23"
+      ],
+      "sample": "Lead each role with the system you built; team size and hiring become one clause of scope.",
+      "why": "Manager-to-IC applications fail when the resume reads like a people-manager. Lead with hands-on build evidence.",
+      "watch": "Address the objection ('why IC?') in the cover note, not the resume."
+    },
+    {
+      "id": 121,
+      "kind": "spec",
+      "title": "Gap line",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S16"
+      ],
+      "sample": "2023–2024 — Career break: caregiving; contract work in X.",
+      "why": "A single honest line beats an unexplained hole.",
+      "watch": "Don't invent a role."
+    },
+    {
+      "id": 122,
+      "kind": "spec",
+      "title": "Layoff note",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [],
+      "sample": "Company X — role eliminated in 2023 reduction (30% of staff).",
+      "why": "A parenthetical removes the guess without defending.",
+      "watch": "Keep it to one line."
+    },
+    {
+      "id": 123,
+      "kind": "spec",
+      "title": "Contract / consulting grouped",
+      "fits": [
+        "SWE",
+        "FDE",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S21"
+      ],
+      "sample": "Independent consultant, 2021–2024 — 7 clients. Selected: [Client type] — [system] — [result].",
+      "why": "Grouping prevents a wall of 3-month entries.",
+      "watch": "Recruiters understand consulting, not three conflicting cities."
+    },
+    {
+      "id": 124,
+      "kind": "spec",
+      "title": "Short tenure compressed",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [],
+      "sample": "Company Y (2 months) folded into one line or dropped if unrelated.",
+      "why": "Keeps focus on stronger roles.",
+      "watch": "Don't hide a role someone will see on LinkedIn."
+    },
+    {
+      "id": 125,
+      "kind": "spec",
+      "title": "Return-to-work",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "J",
+      "sources": [
+        "S11"
+      ],
+      "sample": "Return to engineering after 18-month break: contributed to [OSS project], completed [project].",
+      "why": "Shows continuity without apology.",
+      "watch": "Real, checkable artifacts only."
+    },
+    {
+      "id": 126,
+      "kind": "info",
+      "title": "Junior market reality (framing)",
+      "fits": [
+        "NG",
+        "CS"
+      ],
+      "grade": "B",
+      "sources": [
+        "S9"
+      ],
+      "sample": "Not a resume line — a calibration: entry-level postings are reported down about 67% since 2022 and the bar for 'junior' has risen.",
+      "why": "Explains why the projects, disclosure and verification variants matter more now. Source is an aggregator; treat the precise figure as reported, not verified.",
+      "watch": "Don't let the statistic discourage you; let it sharpen your portfolio."
+    }
+  ]
+}

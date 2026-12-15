@@ -1,0 +1,155 @@
+{
+  "id": 10,
+  "title": "Education",
+  "blurb": "Education's weight depends heavily on seniority. TIH: unless you are a recent graduate, it should not sit above experience. em-tools says it should be a minor section for 10+ years.",
+  "variants": [
+    {
+      "id": 100,
+      "kind": "spec",
+      "title": "Full block (new grad)",
+      "fits": [
+        "NG"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "BSc Computer Science, May 2027\nUniversity X, City — GPA 3.82 / 4.00 (cum laude)\nDean's List · President, hacker society · Capstone: distributed KV store (Go)",
+      "why": "TIH format. List GPA if above 3.50/4.00 (or 4.3 on a 5-point scale).",
+      "watch": "A GPA under the threshold is better omitted."
+    },
+    {
+      "id": 101,
+      "kind": "spec",
+      "title": "Compact one-liner",
+      "fits": [
+        "SWE",
+        "STF",
+        "EM",
+        "ENT"
+      ],
+      "grade": "J",
+      "sources": [
+        "S13"
+      ],
+      "sample": "BSc Computer Science, University X, 2014",
+      "why": "Experienced hires: degree, school, year. Nothing else.",
+      "watch": "Dropping the graduation year is a judgment call; some employers read it as hiding something."
+    },
+    {
+      "id": 102,
+      "kind": "spec",
+      "title": "Education first",
+      "fits": [
+        "NG",
+        "CS"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Education above Experience",
+      "why": "TIH: if still in school or under 3 years' experience, Education may come first.",
+      "watch": "Flip as soon as your experience is stronger.",
+      "effects": [
+        "educationEarly"
+      ]
+    },
+    {
+      "id": 103,
+      "kind": "spec",
+      "title": "Expected graduation",
+      "fits": [
+        "NG"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "BSc Computer Science (expected May 2027)",
+      "why": "A date resolves the recruiter's first question.",
+      "watch": "Don't drop the date for non-degree."
+    },
+    {
+      "id": 104,
+      "kind": "spec",
+      "title": "Relevant coursework (AI/ML)",
+      "fits": [
+        "NG",
+        "AI",
+        "ML"
+      ],
+      "grade": "C",
+      "sources": [
+        "S15"
+      ],
+      "sample": "Relevant coursework: Machine Learning, Distributed Systems, NLP, Operating Systems",
+      "why": "Vendor AI-engineer guide suggests relevant coursework for early-career.",
+      "watch": "A list of 15 courses is clutter; pick 4–6."
+    },
+    {
+      "id": 105,
+      "kind": "spec",
+      "title": "Master's / PhD research line",
+      "fits": [
+        "ML",
+        "AI"
+      ],
+      "grade": "J",
+      "sources": [
+        "S15"
+      ],
+      "sample": "MS Computer Science (ML), University X, 2024 — thesis: 'Calibration of retrieval-augmented LLMs'; 1 paper at [Venue].",
+      "why": "Research roles weigh thesis and publications.",
+      "watch": "A thesis you can't summarise in 30 seconds hurts."
+    },
+    {
+      "id": 106,
+      "kind": "spec",
+      "title": "Bootcamp / non-degree",
+      "fits": [
+        "CS"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "Education & training: Laravel & Vue bootcamp (2023); B.Com, University of Karachi",
+      "why": "Switcher guide recommends 'Education & training' as the heading; do not hide the degree.",
+      "watch": "Listing a bootcamp above a degree in a degree-required posting hurts."
+    },
+    {
+      "id": 107,
+      "kind": "spec",
+      "title": "Self-taught / no degree",
+      "fits": [
+        "CS",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S16"
+      ],
+      "sample": "Self-directed engineering study 2021–2023; shipped 3 production projects (Projects).",
+      "why": "A short honest line plus the projects as evidence.",
+      "watch": "Never imply a degree."
+    },
+    {
+      "id": 108,
+      "kind": "spec",
+      "title": "Omit education",
+      "fits": [
+        "STF",
+        "EM"
+      ],
+      "grade": "J",
+      "sources": [
+        "S13"
+      ],
+      "sample": "(Section dropped; relevant degree in summary or a single line)",
+      "why": "At staff and EM level evidence of scope outweighs a degree.",
+      "watch": "Many ATS postings require a degree; a missing section can fail a rule.",
+      "preselect": false
+    }
+  ]
+}

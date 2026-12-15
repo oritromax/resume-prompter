@@ -1,0 +1,185 @@
+{
+  "id": 4,
+  "title": "Skills",
+  "blurb": "Skills is the ATS-and-skim section. The AI-era change is not what you list but how defensible each line is: hiring managers are now more worried about fake credentials than a year ago, so every skill must survive a follow-up.",
+  "variants": [
+    {
+      "id": 33,
+      "kind": "spec",
+      "title": "Grouped by category",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Languages: Go, TypeScript, Python\nInfra: Kubernetes, Terraform, AWS (EKS, RDS, SQS)\nData: PostgreSQL, Redis, Kafka",
+      "why": "TIH structure: skill group, then pipe/comma list. Easy for humans and parsers.",
+      "watch": "No soft skills. No basics (HTML, Git) unless the role is entry-level."
+    },
+    {
+      "id": 34,
+      "kind": "spec",
+      "title": "Pipe-delimited line",
+      "fits": [
+        "NG",
+        "ENT"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Programming: Python | Java | C++   ·   Frameworks: React | Spring | Django   ·   DBs: PostgreSQL | MongoDB",
+      "why": "TIH's literal format. Compact on a one-pager.",
+      "watch": "Becomes a keyword dump when it grows past ~15 items."
+    },
+    {
+      "id": 35,
+      "kind": "spec",
+      "title": "AI stack block (build)",
+      "fits": [
+        "AI",
+        "ML"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14",
+        "S15"
+      ],
+      "sample": "LLMs: Claude, GPT-4.1, Llama 3.3 (vLLM)\nRetrieval: pgvector, Qdrant, hybrid BM25 + dense, re-ranking\nOrchestration: LangGraph, Temporal, MCP\nEvaluation: ragas, LangSmith, promptfoo",
+      "why": "Mirrors how AI-engineer postings are phrased. Evaluation tooling is the cheapest signal to add: the vendor study found 72% of résumés list none.",
+      "watch": "Only list what you can discuss in depth. 'LangChain' on a skills line without a shipped feature reads as tutorial-level."
+    },
+    {
+      "id": 36,
+      "kind": "spec",
+      "title": "AI dev-tools line (workflow, not skill)",
+      "fits": [
+        "SWE",
+        "AI",
+        "SUP",
+        "STF"
+      ],
+      "grade": "C",
+      "sources": [
+        "S6",
+        "S19",
+        "S22"
+      ],
+      "sample": "AI-assisted development: Claude Code, Cursor, GitHub Copilot (daily; review-gated)",
+      "why": "Hiring managers assume you use these; the vendor-blog consensus is to list them as workflow tools, separate from languages. Stack Overflow 2026: 83% of respondents use at least one AI tool, Claude Code 66% and Copilot 59% for coding agents.",
+      "watch": "Never put 'Copilot' beside 'Python' as if equivalent skills. If a new grad's GitHub shows one-commit AI dumps, the line works against you."
+    },
+    {
+      "id": 37,
+      "kind": "spec",
+      "title": "Proficiency tiers",
+      "fits": [
+        "NG",
+        "CS"
+      ],
+      "grade": "J",
+      "sources": [
+        "S1"
+      ],
+      "sample": "Proficient: Python, SQL   Working: TypeScript, Docker   Familiar: Rust",
+      "why": "Honest scoping stops the 'listed it, can't answer' failure.",
+      "watch": "'Familiar' items invite targeted questions. Cut anything you wouldn't want asked about."
+    },
+    {
+      "id": 38,
+      "kind": "spec",
+      "title": "Skill + duration/context",
+      "fits": [
+        "SWE",
+        "ENT"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Go (5 years, production services)   PostgreSQL (7 years, schema design and tuning)",
+      "why": "ATS and recruiters infer experience from placement; stating duration removes the guess.",
+      "watch": "Counting 'years' of tools that did not exist that long is a verification fail."
+    },
+    {
+      "id": 39,
+      "kind": "spec",
+      "title": "Leadership split (EM)",
+      "fits": [
+        "EM"
+      ],
+      "grade": "C",
+      "sources": [
+        "S13"
+      ],
+      "sample": "Technical: Go, AWS, Kubernetes, Datadog\nLeadership: hiring and interview-loop design, performance management, roadmap planning, stakeholder communication",
+      "why": "em-tools recommends two groups; EM skills double as ATS keywords.",
+      "watch": "No 'team player' or 'communication' as bare words."
+    },
+    {
+      "id": 40,
+      "kind": "spec",
+      "title": "Minimal skills (staff)",
+      "fits": [
+        "STF"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Go, Kubernetes, Kafka, PostgreSQL, AWS",
+      "why": "At staff level the skills row should not repeat architecture terms already proven in bullets; fewer items reads as more confidence.",
+      "watch": "ATS keyword match drops; make sure the exact JD terms appear in bullets."
+    },
+    {
+      "id": 41,
+      "kind": "spec",
+      "title": "Spell out + abbreviate",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "B",
+      "sources": [
+        "S2"
+      ],
+      "sample": "Amazon Web Services (AWS)  ·  Google Cloud Platform (GCP)  ·  Continuous Integration / Continuous Delivery (CI/CD)",
+      "why": "TIH: include the full form of common abbreviations since keyword match may use either.",
+      "watch": "Don't expand every acronym; only those the JD uses."
+    },
+    {
+      "id": 42,
+      "kind": "spec",
+      "title": "JD-ordered",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S2",
+        "S23"
+      ],
+      "sample": "Reorder the skills so the posting's top 5 hard skills come first in each group.",
+      "why": "Keywords in the first half-page weigh most; recruiters and hiring managers both scan for the JD's terms.",
+      "watch": "Reordering must not hide your strongest real skill."
+    },
+    {
+      "id": 43,
+      "kind": "spec",
+      "title": "Skills only inside bullets",
+      "fits": [
+        "STF",
+        "EM"
+      ],
+      "grade": "J",
+      "sources": [
+        "S18"
+      ],
+      "sample": "(No Skills section; tech named inside each bullet where it was used.)",
+      "why": "Evidence beats assertion; the bullet is the proof.",
+      "watch": "Weak for keyword search on Lever/Greenhouse where recruiters query fields. Use only if your bullets carry the JD terms.",
+      "preselect": false
+    }
+  ]
+}

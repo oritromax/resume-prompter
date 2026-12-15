@@ -1,0 +1,33 @@
+{
+  "grades": {
+    "A": "Primary study or platform data",
+    "B": "Practitioner guide or secondary report",
+    "C": "Vendor blog, opinion or unverified carry-forward",
+    "J": "Judgment: no source"
+  },
+  "sources": {
+    "S1": "Greenhouse — The 2026 AI in Hiring Report (survey: 1,200 job seekers, 219 recruiters, 446 hiring managers, US) [A]",
+    "S2": "Tech Interview Handbook — software engineer resume guide (Yangshun, ex-Meta) [B]",
+    "S3": "MIT Sloan / NBER — Algorithmic writing assistance on jobseekers' resumes increases hires [A]",
+    "S4": "interviewing.io (Aline Lerner) — Resumes suck. Here's the data. [A]",
+    "S5": "Duke Pratt — Thwarting hidden resume hacks targeting AI hiring tools (USENIX Security 2026) [A]",
+    "S6": "Stack Overflow Developer Survey 2026 — AI section [A]",
+    "S7": "Canva Engineering — Yes, you can use AI in our interviews. In fact, we insist [A]",
+    "S8": "DEV (ExtraBrain) — Which companies allow AI in coding interviews? Sourced list, Nov 2026 [B]",
+    "S9": "JobsByCulture — The junior developer crisis 2026 [B]",
+    "S10": "ResumeGo — One or two page resumes (482 recruiters/hiring managers, 7,712 selections) [B]",
+    "S11": "Postulit — Open source contributions on a CV [C]",
+    "S12": "HireFlow — Staff engineer resume: show impact at scale [C]",
+    "S13": "em-tools — Engineering manager resume guide 2026 [C]",
+    "S14": "Resume Optimizer Pro — AI engineer resume examples (8,600-resume parser study) [C]",
+    "S15": "Interview Query — How to create a winning AI engineer resume for 2026 [C]",
+    "S16": "DEV (Muhammad Ali Mughal) — Career switcher & self-taught developer resumes in 2026 [C]",
+    "S17": "HumanPen — Do Workday and Greenhouse auto-reject AI resumes? [C]",
+    "S18": "SureShortlist — Does an ATS automatically reject your resume? [B]",
+    "S19": "SlateGit — Should you list Copilot and Cursor on your resume? [C]",
+    "S20": "SlateGit — Why recruiters distrust AI-generated GitHub projects [C]",
+    "S21": "HireFlow — How location still affects remote jobs [C]",
+    "S22": "Mura — How to list AI-assisted development on a 2026 resume [C]",
+    "S23": "Carried forward from your resume-writing skill (resumx, Huntr, MatchRate, TheLadders, NBER summaries) [C]"
+  }
+}

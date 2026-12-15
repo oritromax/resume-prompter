@@ -1,0 +1,313 @@
+{
+  "id": 6,
+  "title": "Bullet patterns: building software and AI systems",
+  "blurb": "Content patterns for the bullets themselves. Numbers are illustrative; yours must trace to something you can show or explain.",
+  "variants": [
+    {
+      "id": 53,
+      "kind": "spec",
+      "title": "XYZ outcome",
+      "fits": [
+        "ALL"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23",
+        "S2"
+      ],
+      "sample": "Cut checkout p95 latency from 820ms to 310ms by moving session state to Redis and removing 2 synchronous calls.",
+      "why": "Action + what + how/tech + measured outcome. Anchor numbers with scale, timeframe or denominator.",
+      "watch": "If a bullet feels complete without an outcome, the outcome is missing."
+    },
+    {
+      "id": 54,
+      "kind": "spec",
+      "title": "Context–Action–Result (CAR)",
+      "fits": [
+        "EM",
+        "STF",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S13"
+      ],
+      "sample": "Inherited a team with 50% attrition; introduced weekly 1:1s and a promotion framework; attrition fell to 8%.",
+      "why": "The situation is stated so a reader who doesn't know your company can judge the difficulty.",
+      "watch": "Context should be one clause, not a paragraph."
+    },
+    {
+      "id": 55,
+      "kind": "spec",
+      "title": "Four-slot staff bullet",
+      "fits": [
+        "STF"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Owned payments event bus on Kafka used by four squads (38 engineers); cut p1 checkout incidents from 6 per quarter to 1 while holding p99 under 180ms.",
+      "why": "System · teams · action · outcome. If teams are missing it reads as senior; if system is missing it's vague.",
+      "watch": "'We' without a named role is a fail."
+    },
+    {
+      "id": 56,
+      "kind": "spec",
+      "title": "Model · mechanism · number",
+      "fits": [
+        "AI"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Cut inference cost per document from $0.18 to $0.024 via model routing (small model for extraction, large for analysis) and prompt caching.",
+      "why": "The AI-specific bullet formula in the vendor guide: name the model or framework, the mechanism, the measured result.",
+      "watch": "Dollar figures need the volume basis (per doc, per 1k calls)."
+    },
+    {
+      "id": 57,
+      "kind": "spec",
+      "title": "RAG feature bullet",
+      "fits": [
+        "AI"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Shipped RAG chat over 380k support docs (pgvector + text-embedding-3-large); retrieval precision@5 reached 87% after hybrid search and re-ranking.",
+      "why": "Retrieval-quality metric, store and embedding named.",
+      "watch": "Quote precision/recall on a stated eval set, not 'accuracy improved'."
+    },
+    {
+      "id": 58,
+      "kind": "spec",
+      "title": "Evaluation harness bullet",
+      "fits": [
+        "AI",
+        "ML",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Built nightly ragas evals with 1,400 lawyer-annotated examples; hallucination rate fell 6.2% → 0.7% over 4 months.",
+      "why": "Evaluation is the field's biggest resume gap in the vendor data and the cheapest differentiator.",
+      "watch": "The harness is the claim. Make sure you can describe how ground truth was labelled."
+    },
+    {
+      "id": 59,
+      "kind": "spec",
+      "title": "Agent / orchestration bullet",
+      "fits": [
+        "AI",
+        "SUP"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Built a multi-step support agent (LangGraph + Temporal) resolving 71% of tickets without handoff; added caps, rate limits and a kill-switch.",
+      "why": "Agent work is a differentiator; guardrails show judgment.",
+      "watch": "State completion rate honestly and the eval used."
+    },
+    {
+      "id": 60,
+      "kind": "spec",
+      "title": "MCP / tool-integration bullet",
+      "fits": [
+        "AI",
+        "SWE",
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Authored an MCP server exposing 14 internal tools to a customer-facing agent, replacing 3 bespoke integration layers.",
+      "why": "MCP shows up as an explicit keyword in current AI-engineer postings.",
+      "watch": "Only list if you wrote the server or client, not merely used one."
+    },
+    {
+      "id": 61,
+      "kind": "spec",
+      "title": "Safety / red-team bullet",
+      "fits": [
+        "AI",
+        "ENT"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14",
+        "S5"
+      ],
+      "sample": "Led first red-team exercise (prompt injection, PII extraction); filed 11 findings, all fixed before GA.",
+      "why": "Hiring-side fraud and prompt-injection worries are rising (S5); security-aware AI engineers are scarce.",
+      "watch": "Don't claim a red team you didn't run."
+    },
+    {
+      "id": 62,
+      "kind": "spec",
+      "title": "Training / fine-tuning bullet",
+      "fits": [
+        "ML",
+        "AI"
+      ],
+      "grade": "J",
+      "sources": [
+        "S15"
+      ],
+      "sample": "Fine-tuned a 7B model with QLoRA on 80k labelled tickets; macro-F1 0.71 → 0.86 vs the prompted baseline at 1/9 the per-call cost.",
+      "why": "A baseline comparison is what separates ML from 'ran a notebook'.",
+      "watch": "Without the baseline and the data size, the bullet is decoration."
+    },
+    {
+      "id": 63,
+      "kind": "spec",
+      "title": "Serving / infra bullet",
+      "fits": [
+        "ML",
+        "STF"
+      ],
+      "grade": "C",
+      "sources": [
+        "S14"
+      ],
+      "sample": "Cut inference spend $1.8M/yr by self-hosting Llama 70B on vLLM with quantization and speculative decoding.",
+      "why": "Cost + mechanism, the staff ML signal.",
+      "watch": "Needs a before/after on quality, not only cost."
+    },
+    {
+      "id": 64,
+      "kind": "spec",
+      "title": "Data / pipeline bullet",
+      "fits": [
+        "ML",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Rebuilt the daily feature pipeline (Airflow, Spark): runtime 9h → 55min, SLA misses down 55%.",
+      "why": "Pipeline bullets need SLA or business consequence, not tool lists.",
+      "watch": "Tool-only data bullets are noise."
+    },
+    {
+      "id": 65,
+      "kind": "spec",
+      "title": "Reliability bullet",
+      "fits": [
+        "SWE",
+        "STF",
+        "ENT"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Ran EKS standard for 11 product teams (90+ services); reduced sev-1 pages 42% through SLO dashboards and error-budget policy.",
+      "why": "Team count and incident trend are the staff signal.",
+      "watch": "'Led migration' with no adoption number hides who benefited."
+    },
+    {
+      "id": 66,
+      "kind": "spec",
+      "title": "Migration bullet",
+      "fits": [
+        "SWE",
+        "STF",
+        "FDE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S23",
+        "S12"
+      ],
+      "sample": "Migrated 140 services from Jenkins to GitHub Actions in 10 weeks; zero deploy-freeze days; build time −58%.",
+      "why": "Integration and migration work is the strongest hands-on signal, especially for FDE roles.",
+      "watch": "Include the elapsed time and the failure rate."
+    },
+    {
+      "id": 67,
+      "kind": "spec",
+      "title": "Security / compliance bullet",
+      "fits": [
+        "ENT",
+        "SWE"
+      ],
+      "grade": "J",
+      "sources": [
+        "S19"
+      ],
+      "sample": "Built audit-log pipeline meeting SOC 2 CC7; auditor sampling passed with 0 findings in two cycles.",
+      "why": "Regulated employers prefer demonstrated control, not interest.",
+      "watch": "Do not mention a standard you didn't touch."
+    },
+    {
+      "id": 68,
+      "kind": "spec",
+      "title": "Developer-experience bullet",
+      "fits": [
+        "STF",
+        "SWE"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Owned internal deploy platform for seven backend teams; median release cycle 11 days → 2; manual prod deploys eliminated for 140 services.",
+      "why": "Platform bullets must name teams and a cycle-time or toil metric.",
+      "watch": "Stopping at 'built platform' is the common miss."
+    },
+    {
+      "id": 69,
+      "kind": "spec",
+      "title": "Startup ownership bullet",
+      "fits": [
+        "SUP"
+      ],
+      "grade": "J",
+      "sources": [
+        "S15"
+      ],
+      "sample": "Solo-built billing (Stripe, webhooks, dunning) for the first 3,000 paying customers; zero double-charges in 14 months.",
+      "why": "Founding teams hire for breadth and end-to-end ownership; a negative-result metric (zero incidents) is credible here.",
+      "watch": "Keep the number real; startups reference-check."
+    },
+    {
+      "id": 70,
+      "kind": "spec",
+      "title": "Intern bullet",
+      "fits": [
+        "NG"
+      ],
+      "grade": "C",
+      "sources": [
+        "S15"
+      ],
+      "sample": "Built an internal CLI that auto-generated release notes from PRs; used by 12 engineers weekly and adopted by 2 other teams.",
+      "why": "Usage and adoption are the junior equivalents of impact.",
+      "watch": "Avoid 'assisted' / 'helped'."
+    },
+    {
+      "id": 71,
+      "kind": "spec",
+      "title": "Confidential-metric band",
+      "fits": [
+        "STF",
+        "ENT"
+      ],
+      "grade": "C",
+      "sources": [
+        "S12"
+      ],
+      "sample": "Supported an identity platform serving 40M monthly active users; mentored six senior engineers through a zero-downtime region migration.",
+      "why": "When exact figures are confidential, a defensible band keeps scope visible.",
+      "watch": "Bands must still be true. A band you can't unpack is a number you invented."
+    }
+  ]
+}

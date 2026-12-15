@@ -1,0 +1,22 @@
+{
+  "name": "resume-prompter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Resume Prompt Builder by Oritro's Mentorship: build a precise AI prompt for your engineering resume.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "lucide-static": "^1.92.0"
+  }
+}
